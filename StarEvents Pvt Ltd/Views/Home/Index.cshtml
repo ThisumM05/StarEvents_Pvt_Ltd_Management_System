@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Home - StarEvents";
+}
+
+<div class="container">
+    <!-- Hero Section -->
+    <div class="jumbotron bg-primary text-white text-center py-5 rounded mt-4">
+        <h1 class="display-4">Welcome to StarEvents Pvt Ltd</h1>
+        <p class="lead">Sri Lanka's Premier Online Event Ticketing Platform</p>
+        <p>Book tickets for concerts, sports, conferences, and more!</p>
+        <hr class="my-4 bg-white">
+        <p class="mb-4">Discover amazing events happening around you</p>
+        <a class="btn btn-light btn-lg mr-2" asp-controller="Events" asp-action="Index" role="button">
+            <i class="fas fa-ticket-alt"></i> Browse Events
+        </a>
+        <a class="btn btn-outline-light btn-lg" asp-controller="Account" asp-action="Register" role="button">
+            <i class="fas fa-user-plus"></i> Sign Up Now
+        </a>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mt-5 mb-4">
+        <div class="col-md-3 text-center">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Easy Search</h5>
+                    <p class="card-text">Find events by category, location, or date</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 text-center">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="fas fa-lock fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Secure Payment</h5>
+                    <p class="card-text">Multiple payment options with full security</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 text-center">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="fas fa-qrcode fa-3x text-info mb-3"></i>
+                    <h5 class="card-title">QR E-Tickets</h5>
+                    <p class="card-text">Instant QR-coded tickets for easy entry</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 text-center">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="fas fa-gift fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">Loyalty Rewards</h5>
+                    <p class="card-text">Earn points and get exclusive discounts</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Events Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="fas fa-star text-warning"></i> Upcoming Events
+            </h2>
+        </div>
+    </div>
+
+    @if (ViewBag.FeaturedEvents != null && ViewBag.FeaturedEvents.Count > 0)
+    {
+        <div class="row">
+            @foreach (var evt in ViewBag.FeaturedEvents)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <span class="badge badge-primary mb-2">@evt["Category"]</span>
+                            <h5 class="card-title">@evt["EventName"]</h5>
+                            <p class="card-text text-muted small">
+                                @{
+                                    var desc = evt["Description"].ToString();
+                                    @(desc.Length > 100 ? desc.Substring(0, 100) + "..." : desc)
+                                }
+                            </p>
+                            <p class="mb-1">
+                                <i class="fas fa-calendar text-primary"></i>
+                                @Convert.ToDateTime(evt["EventDate"]).ToString("dd MMM yyyy")
+                            </p>
+                            <p class="mb-1">
+                                <i class="fas fa-map-marker-alt text-danger"></i>
+                                @evt["City"], @evt["Venue"]
+                            </p>
+                            <p class="mb-3">
+                                <i class="fas fa-chair text-success"></i>
+                                @evt["AvailableSeats"] seats available
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="text-primary mb-0">
+                                    LKR @Convert.ToDecimal(evt["TicketPrice"]).ToString("N2")
+                                </h5>
+                                <a href="/Events/Details/@evt["EventId"]" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> No upcoming events at the moment. Check back soon!
+        </div>
+    }
+
+    <!-- Call to Action -->
+    <div class="row mt-5 mb-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body text-center py-5">
+                    <h3>Are you an Event Organizer?</h3>
+                    <p class="lead">Join StarEvents and reach thousands of potential attendees!</p>
+                    <a class="btn btn-success btn-lg" asp-controller="Account" asp-action="Register">
+                        <i class="fas fa-plus-circle"></i> Create Organizer Account
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

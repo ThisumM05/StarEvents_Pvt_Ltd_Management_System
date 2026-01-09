@@ -1,0 +1,44 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace StarEvents_Pvt_Ltd.Models
+{
+    /// <summary>
+    /// Customer class - demonstrates INHERITANCE
+    /// Inherits from base User class
+    /// </summary>
+    public class Customer : User
+    {
+        public int LoyaltyPoints { get; set; } = 0;
+
+        public decimal TotalSpent { get; set; } = 0;
+
+        [StringLength(200)]
+        public string? PreferredCategories { get; set; }
+
+        // Constructor
+        public Customer()
+        {
+            UserType = "Customer";
+        }
+
+        // Override base class method
+        public override string GetUserRole()
+        {
+            return $"Customer - {LoyaltyPoints} Points";
+        }
+
+        // Method specific to Customer - demonstrates high cohesion
+        public void AddLoyaltyPoints(int points)
+        {
+            LoyaltyPoints += points;
+        }
+
+        // Calculate points from spending (1 point per 100 LKR spent)
+        public void UpdateSpending(decimal amount)
+        {
+            TotalSpent += amount;
+            int earnedPoints = (int)(amount / 100);
+            AddLoyaltyPoints(earnedPoints);
+        }
+    }
+}

@@ -1,0 +1,57 @@
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\appsettings.Development.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\appsettings.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\StarEvents Pvt Ltd.staticwebassets.runtime.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\StarEvents Pvt Ltd.staticwebassets.endpoints.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\StarEvents Pvt Ltd.exe
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\StarEvents Pvt Ltd.deps.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\StarEvents Pvt Ltd.runtimeconfig.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\StarEvents Pvt Ltd.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\StarEvents Pvt Ltd.pdb
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\BouncyCastle.Cryptography.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\Google.Protobuf.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\K4os.Compression.LZ4.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\K4os.Compression.LZ4.Streams.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\K4os.Hash.xxHash.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\Microsoft.Win32.SystemEvents.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\MySql.Data.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\QRCoder.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\System.Drawing.Common.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\System.Security.Permissions.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\System.Windows.Extensions.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\ZstdSharp.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\runtimes\win-x64\native\comerr64.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\runtimes\win-x64\native\gssapi64.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\runtimes\win-x64\native\k5sprt64.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\runtimes\win-x64\native\krb5_64.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\runtimes\win-x64\native\krbcc64.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Windows.Extensions.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.csproj.AssemblyReference.cache
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\rpswa.dswa.cache.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.AssemblyInfoInputs.cache
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.AssemblyInfo.cs
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.csproj.CoreCompileInputs.cache
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.MvcApplicationPartsAssemblyInfo.cache
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.RazorAssemblyInfo.cache
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.RazorAssemblyInfo.cs
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\rjimswa.dswa.cache.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\scopedcss\bundle\StarEvents Pvt Ltd.styles.css
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\scopedcss\projectbundle\StarEvents Pvt Ltd.bundle.scp.css
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\staticwebassets.build.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\staticwebassets.build.json.cache
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\staticwebassets.development.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEven.234558D6.Up2Date
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\refint\StarEvents Pvt Ltd.dll
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.pdb
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\StarEvents Pvt Ltd.genruntimeconfig.cache
+D:\Desktop\StarEvents Pvt Ltd\StarEvents Pvt Ltd\obj\Debug\net8.0\ref\StarEvents Pvt Ltd.dll

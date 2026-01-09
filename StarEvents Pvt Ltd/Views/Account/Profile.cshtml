@@ -1,0 +1,93 @@
+@{
+    ViewData["Title"] = "My Profile";
+    var user = ViewBag.User as Dictionary<string, object>;
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4"><i class="fas fa-user-circle"></i> My Profile</h2>
+
+    @if (user != null)
+    {
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Profile Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <p><strong>First Name:</strong><br>@user["FirstName"]</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Last Name:</strong><br>@user["LastName"]</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <p><strong>Email:</strong><br>@user["Email"]</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Phone Number:</strong><br>@user["PhoneNumber"]</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <p><strong>User Type:</strong><br>
+                                    <span class="badge badge-primary">@user["UserType"]</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Member Since:</strong><br>
+                                    @Convert.ToDateTime(user["CreatedAt"]).ToString("dd MMM yyyy")
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Quick Links</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (user["UserType"].ToString() == "Customer")
+                        {
+                            <a asp-controller="Booking" asp-action="MyTickets" class="btn btn-outline-primary btn-block mb-2">
+                                <i class="fas fa-ticket-alt"></i> My Tickets
+                            </a>
+                            <a asp-controller="Events" asp-action="Index" class="btn btn-outline-success btn-block">
+                                <i class="fas fa-calendar-alt"></i> Browse Events
+                            </a>
+                        }
+                        else if (user["UserType"].ToString() == "Organizer")
+                        {
+                            <a asp-controller="Organizer" asp-action="MyEvents" class="btn btn-outline-primary btn-block mb-2">
+                                <i class="fas fa-calendar"></i> My Events
+                            </a>
+                            <a asp-controller="Organizer" asp-action="CreateEvent" class="btn btn-outline-success btn-block">
+                                <i class="fas fa-plus-circle"></i> Create Event
+                            </a>
+                        }
+                        else if (user["UserType"].ToString() == "Admin")
+                        {
+                            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-primary btn-block mb-2">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                            <a asp-controller="Admin" asp-action="Users" class="btn btn-outline-success btn-block">
+                                <i class="fas fa-users"></i> Manage Users
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i> Unable to load profile information.
+        </div>
+    }
+</div>

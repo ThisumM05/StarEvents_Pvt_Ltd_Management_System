@@ -1,0 +1,120 @@
+@{
+    ViewData["Title"] = "Organizer Dashboard";
+    var stats = ViewBag.Stats as Dictionary<string, object>;
+    var events = ViewBag.RecentEvents as List<Dictionary<string, object>>;
+}
+
+<div class="container-fluid mt-4">
+    <h2 class="mb-4"><i class="fas fa-tachometer-alt"></i> Organizer Dashboard</h2>
+
+    @if (stats != null)
+    {
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <h6 class="text-uppercase">Total Events</h6>
+                        <h2 class="mb-0">@stats["TotalEvents"]</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <h6 class="text-uppercase">Active Events</h6>
+                        <h2 class="mb-0">@stats["ActiveEvents"]</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <h6 class="text-uppercase">Tickets Sold</h6>
+                        <h2 class="mb-0">@stats["TotalTicketsSold"]</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-white">
+                    <div class="card-body">
+                        <h6 class="text-uppercase">Total Revenue</h6>
+                        <h2 class="mb-0">@Convert.ToDecimal(stats["TotalRevenue"]).ToString("N0")</h2>
+                        <small>LKR</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-tasks"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a asp-action="CreateEvent" class="btn btn-success mr-2">
+                        <i class="fas fa-plus-circle"></i> Create New Event
+                    </a>
+                    <a asp-action="MyEvents" class="btn btn-primary mr-2">
+                        <i class="fas fa-calendar-alt"></i> View All Events
+                    </a>
+                    <a asp-action="RevenueReport" class="btn btn-info">
+                        <i class="fas fa-chart-line"></i> Revenue Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (events != null && events.Count > 0)
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-calendar"></i> Recent Events</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Event Name</th>
+                                        <th>Date</th>
+                                        <th>City</th>
+                                        <th>Seats</th>
+                                        <th>Sold</th>
+                                        <th>Revenue</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var evt in events)
+                                    {
+                                        <tr>
+                                            <td>@evt["EventName"]</td>
+                                            <td>@Convert.ToDateTime(evt["EventDate"]).ToString("dd MMM yyyy")</td>
+                                            <td>@evt["City"]</td>
+                                            <td>@evt["TotalSeats"]</td>
+                                            <td>@evt["TicketsSold"]</td>
+                                            <td>LKR @Convert.ToDecimal(evt["Revenue"]).ToString("N2")</td>
+                                            <td>
+                                                <a asp-action="EditEvent" asp-route-id="@evt["EventId"]" class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a asp-action="EventReport" asp-route-id="@evt["EventId"]" class="btn btn-sm btn-info">
+                                                    <i class="fas fa-chart-bar"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

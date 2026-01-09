@@ -1,0 +1,1292 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Desktop\\StarEvents Pvt Ltd\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\viewmodels\\eventviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\viewmodels\\eventviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\viewmodels\\accountviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\viewmodels\\accountviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\viewmodels\\bookingviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\viewmodels\\bookingviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\tests\\databaseconnectiontest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\tests\\databaseconnectiontest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\booking\\book.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\booking\\book.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\booking\\confirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\booking\\confirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\booking\\mytickets.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\booking\\mytickets.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\models\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\models\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\models\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\models\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\interfaces\\ireportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\interfaces\\ireportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\interfaces\\iqrcodeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\interfaces\\iqrcodeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\interfaces\\ipaymentgateway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\interfaces\\ipaymentgateway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\CLEAN_BUILD.bat||{3B902123-F8A7-4915-9F01-361F908088D0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CLEAN_BUILD.bat||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\data\\databasehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\data\\databasehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\Database\\StarEventsDB_Schema.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Database\\StarEventsDB_Schema.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\models\\organizer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\models\\organizer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\models\\ticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\models\\ticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\models\\payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\models\\payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\models\\discount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\models\\discount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\services\\creditcardpaymentgateway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\services\\creditcardpaymentgateway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\services\\paypalpaymentgateway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\services\\paypalpaymentgateway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\services\\qrcodeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\services\\qrcodeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\services\\reportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\controllers\\eventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\controllers\\eventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\controllers\\organizercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\controllers\\organizercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\events\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\events\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\events\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\events\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\booking\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\booking\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\organizer\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\organizer\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\organizer\\createevent.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\organizer\\createevent.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\admin\\salesreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\admin\\salesreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\SETUP_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SETUP_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\PROJECT_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:PROJECT_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\home\\dbstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\home\\dbstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\DATABASE_CONNECTION_TEST.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DATABASE_CONNECTION_TEST.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\home\\diagnostics.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\home\\diagnostics.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\TROUBLESHOOTING.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:TROUBLESHOOTING.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\QUICK_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QUICK_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\TEST_DATABASE.bat||{3B902123-F8A7-4915-9F01-361F908088D0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:TEST_DATABASE.bat||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\TEST_DATABASE.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:TEST_DATABASE.ps1||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\CONNECTION_STRING_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CONNECTION_STRING_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\ALL_FIXES_APPLIED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ALL_FIXES_APPLIED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\LOGOUT_AND_EVENTS_IMPLEMENTATION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:LOGOUT_AND_EVENTS_IMPLEMENTATION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\QUICK_VISUAL_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QUICK_VISUAL_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\LOGOUT_BUTTON_VISIBLE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:LOGOUT_BUTTON_VISIBLE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\LOGOUT_VISUAL_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:LOGOUT_VISUAL_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\organizer\\myevents.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\organizer\\myevents.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\MY_EVENTS_PAGE_CREATED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MY_EVENTS_PAGE_CREATED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\CLEAN_BUILD_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CLEAN_BUILD_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\COMPLETE_FIX_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:COMPLETE_FIX_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\CLEANUP_WORKSPACE.bat||{3B902123-F8A7-4915-9F01-361F908088D0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CLEANUP_WORKSPACE.bat||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\CLEANUP_REPORT.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CLEANUP_REPORT.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\QR_CODE_IMPLEMENTATION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QR_CODE_IMPLEMENTATION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\organizer\\editevent.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\organizer\\editevent.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\organizer\\eventreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\organizer\\eventreport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\organizer\\revenuereport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\organizer\\revenuereport.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\ORGANIZER_VIEWS_CREATED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ORGANIZER_VIEWS_CREATED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\REVENUEREPORT_FIXED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:REVENUEREPORT_FIXED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\admin\\discounts.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\admin\\discounts.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|d:\\desktop\\starevents pvt ltd\\starevents pvt ltd\\views\\admin\\events.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCED43E0-B109-4611-9A97-237C4961AA55}|StarEvents Pvt Ltd\\StarEvents Pvt Ltd.csproj|solutionrelative:starevents pvt ltd\\views\\admin\\events.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\ADMIN_VIEWS_CREATED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ADMIN_VIEWS_CREATED.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\REAL_QR_CODE_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:REAL_QR_CODE_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Desktop\\StarEvents Pvt Ltd\\QR_CODE_VISUAL_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QR_CODE_VISUAL_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DatabaseConnectionTest.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Tests\\DatabaseConnectionTest.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Tests\\DatabaseConnectionTest.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Tests\\DatabaseConnectionTest.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Tests\\DatabaseConnectionTest.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:55:56.227Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BookingViewModels.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\ViewModels\\BookingViewModels.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\ViewModels\\BookingViewModels.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\ViewModels\\BookingViewModels.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\ViewModels\\BookingViewModels.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:10:45.002Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EventViewModels.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\ViewModels\\EventViewModels.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\ViewModels\\EventViewModels.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\ViewModels\\EventViewModels.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\ViewModels\\EventViewModels.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAACgAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:10:33.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountViewModels.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\ViewModels\\AccountViewModels.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\ViewModels\\AccountViewModels.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\ViewModels\\AccountViewModels.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\ViewModels\\AccountViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:10:18.604Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Controllers\\BookingController.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Controllers\\BookingController.cs",
+              "ViewState": "AgIAALsBAAAAAAAAAAAAAAgBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:12:21.83Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Book.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Booking\\Book.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Booking\\Book.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Booking\\Book.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Booking\\Book.cshtml",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAAACAAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:20:34.378Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Confirmation.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Booking\\Confirmation.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Booking\\Confirmation.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Booking\\Confirmation.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Booking\\Confirmation.cshtml",
+              "ViewState": "AgIAAMgAAAAAAAAAAAAAAMMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:21:12.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "QR_CODE_IMPLEMENTATION.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\QR_CODE_IMPLEMENTATION.md",
+              "RelativeDocumentMoniker": "QR_CODE_IMPLEMENTATION.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\QR_CODE_IMPLEMENTATION.md",
+              "RelativeToolTip": "QR_CODE_IMPLEMENTATION.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-28T02:05:31.569Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Controllers\\AdminController.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAP4BAAAAAAAAAAD4v1EBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:15:55.614Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAANcAAAAAAAAAAIBZwI8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:11:11.049Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MyTickets.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Booking\\MyTickets.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Booking\\MyTickets.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Booking\\MyTickets.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Booking\\MyTickets.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:24:44.087Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "QR_CODE_VISUAL_GUIDE.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\QR_CODE_VISUAL_GUIDE.md",
+              "RelativeDocumentMoniker": "QR_CODE_VISUAL_GUIDE.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\QR_CODE_VISUAL_GUIDE.md",
+              "RelativeToolTip": "QR_CODE_VISUAL_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-28T02:44:51.548Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\appsettings.json",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\appsettings.json",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\appsettings.json",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-26T18:16:45.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Event.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Event.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Models\\Event.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Event.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Models\\Event.cs",
+              "ViewState": "AgIAAF8AAAAAAAAAAABRwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:07:41.253Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "EditEvent.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\EditEvent.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Organizer\\EditEvent.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\EditEvent.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Organizer\\EditEvent.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T02:14:15.064Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "EventReport.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\EventReport.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Organizer\\EventReport.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\EventReport.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Organizer\\EventReport.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAO4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T02:15:10.063Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "RevenueReport.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\RevenueReport.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Organizer\\RevenueReport.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\RevenueReport.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Organizer\\RevenueReport.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD0BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T02:16:07.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "REAL_QR_CODE_GUIDE.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\REAL_QR_CODE_GUIDE.md",
+              "RelativeDocumentMoniker": "REAL_QR_CODE_GUIDE.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\REAL_QR_CODE_GUIDE.md",
+              "RelativeToolTip": "REAL_QR_CODE_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFUCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-28T02:43:15.368Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "ADMIN_VIEWS_CREATED.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\ADMIN_VIEWS_CREATED.md",
+              "RelativeDocumentMoniker": "ADMIN_VIEWS_CREATED.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\ADMIN_VIEWS_CREATED.md",
+              "RelativeToolTip": "ADMIN_VIEWS_CREATED.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABACAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-28T02:37:56.605Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "Events.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\Events.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Admin\\Events.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\Events.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Admin\\Events.cshtml",
+              "ViewState": "AgIAACIBAAAAAAAAAABBwCMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T02:34:53.035Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "Discounts.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\Discounts.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Admin\\Discounts.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\Discounts.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Admin\\Discounts.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T02:33:49.128Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "REVENUEREPORT_FIXED.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\REVENUEREPORT_FIXED.md",
+              "RelativeDocumentMoniker": "REVENUEREPORT_FIXED.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\REVENUEREPORT_FIXED.md",
+              "RelativeToolTip": "REVENUEREPORT_FIXED.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJ4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-28T02:29:00.557Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "ORGANIZER_VIEWS_CREATED.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\ORGANIZER_VIEWS_CREATED.md",
+              "RelativeDocumentMoniker": "ORGANIZER_VIEWS_CREATED.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\ORGANIZER_VIEWS_CREATED.md",
+              "RelativeToolTip": "ORGANIZER_VIEWS_CREATED.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOABAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-28T02:17:49.443Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Admin.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Admin.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Models\\Admin.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Admin.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Models\\Admin.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAABRwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:07:10.022Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "IReportService.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Interfaces\\IReportService.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Interfaces\\IReportService.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Interfaces\\IReportService.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Interfaces\\IReportService.cs",
+              "ViewState": "AgIAAGQAAAAAAAAAAMBbwAgAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:08:35.363Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "IQRCodeService.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Interfaces\\IQRCodeService.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Interfaces\\IQRCodeService.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Interfaces\\IQRCodeService.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Interfaces\\IQRCodeService.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAEBUwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:08:41.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IPaymentGateway.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Interfaces\\IPaymentGateway.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Interfaces\\IPaymentGateway.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Interfaces\\IPaymentGateway.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Interfaces\\IPaymentGateway.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAEBUwCUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:08:20.393Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "CLEAN_BUILD.bat",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\CLEAN_BUILD.bat",
+              "RelativeDocumentMoniker": "CLEAN_BUILD.bat",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\CLEAN_BUILD.bat",
+              "RelativeToolTip": "CLEAN_BUILD.bat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000614|",
+              "WhenOpened": "2025-12-27T16:55:21.199Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "CLEAN_BUILD_FIX.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\CLEAN_BUILD_FIX.md",
+              "RelativeDocumentMoniker": "CLEAN_BUILD_FIX.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\CLEAN_BUILD_FIX.md",
+              "RelativeToolTip": "CLEAN_BUILD_FIX.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T16:55:06.271Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "COMPLETE_FIX_GUIDE.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\COMPLETE_FIX_GUIDE.md",
+              "RelativeDocumentMoniker": "COMPLETE_FIX_GUIDE.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\COMPLETE_FIX_GUIDE.md",
+              "RelativeToolTip": "COMPLETE_FIX_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T16:56:03.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "CLEANUP_WORKSPACE.bat",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\CLEANUP_WORKSPACE.bat",
+              "RelativeDocumentMoniker": "CLEANUP_WORKSPACE.bat",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\CLEANUP_WORKSPACE.bat",
+              "RelativeToolTip": "CLEANUP_WORKSPACE.bat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000614|",
+              "WhenOpened": "2025-12-27T17:07:15.117Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "CLEANUP_REPORT.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\CLEANUP_REPORT.md",
+              "RelativeDocumentMoniker": "CLEANUP_REPORT.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\CLEANUP_REPORT.md",
+              "RelativeToolTip": "CLEANUP_REPORT.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T17:08:01.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "MY_EVENTS_PAGE_CREATED.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\MY_EVENTS_PAGE_CREATED.md",
+              "RelativeDocumentMoniker": "MY_EVENTS_PAGE_CREATED.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\MY_EVENTS_PAGE_CREATED.md",
+              "RelativeToolTip": "MY_EVENTS_PAGE_CREATED.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T16:37:23.797Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "MyEvents.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\MyEvents.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Organizer\\MyEvents.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\MyEvents.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Organizer\\MyEvents.cshtml",
+              "ViewState": "AgIAAAsBAAAAAAAAAIBJwA0BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T16:30:18.949Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "LOGOUT_VISUAL_GUIDE.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\LOGOUT_VISUAL_GUIDE.md",
+              "RelativeDocumentMoniker": "LOGOUT_VISUAL_GUIDE.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\LOGOUT_VISUAL_GUIDE.md",
+              "RelativeToolTip": "LOGOUT_VISUAL_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T16:13:27.592Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "LOGOUT_BUTTON_VISIBLE.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\LOGOUT_BUTTON_VISIBLE.md",
+              "RelativeDocumentMoniker": "LOGOUT_BUTTON_VISIBLE.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\LOGOUT_BUTTON_VISIBLE.md",
+              "RelativeToolTip": "LOGOUT_BUTTON_VISIBLE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T16:12:38.738Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "CONNECTION_STRING_FIX.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\CONNECTION_STRING_FIX.md",
+              "RelativeDocumentMoniker": "CONNECTION_STRING_FIX.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\CONNECTION_STRING_FIX.md",
+              "RelativeToolTip": "CONNECTION_STRING_FIX.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T15:32:21.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DatabaseHelper.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Data\\DatabaseHelper.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Data\\DatabaseHelper.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Data\\DatabaseHelper.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Data\\DatabaseHelper.cs",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAAADkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:10:06.984Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:18:33.895Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:21:51.519Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "ALL_FIXES_APPLIED.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\ALL_FIXES_APPLIED.md",
+              "RelativeDocumentMoniker": "ALL_FIXES_APPLIED.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\ALL_FIXES_APPLIED.md",
+              "RelativeToolTip": "ALL_FIXES_APPLIED.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T15:38:25.582Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "LOGOUT_AND_EVENTS_IMPLEMENTATION.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\LOGOUT_AND_EVENTS_IMPLEMENTATION.md",
+              "RelativeDocumentMoniker": "LOGOUT_AND_EVENTS_IMPLEMENTATION.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\LOGOUT_AND_EVENTS_IMPLEMENTATION.md",
+              "RelativeToolTip": "LOGOUT_AND_EVENTS_IMPLEMENTATION.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T15:46:15.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "QUICK_VISUAL_GUIDE.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\QUICK_VISUAL_GUIDE.md",
+              "RelativeDocumentMoniker": "QUICK_VISUAL_GUIDE.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\QUICK_VISUAL_GUIDE.md",
+              "RelativeToolTip": "QUICK_VISUAL_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-27T15:47:03.666Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAANoAAAAAAAAAAEBVwCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:16:10.617Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "StarEventsDB_Schema.sql",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\Database\\StarEventsDB_Schema.sql",
+              "RelativeDocumentMoniker": "Database\\StarEventsDB_Schema.sql",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\Database\\StarEventsDB_Schema.sql",
+              "RelativeToolTip": "Database\\StarEventsDB_Schema.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-12-26T18:17:58.981Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Diagnostics.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Home\\Diagnostics.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Home\\Diagnostics.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Home\\Diagnostics.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Home\\Diagnostics.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:51:43.757Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "TROUBLESHOOTING.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\TROUBLESHOOTING.md",
+              "RelativeDocumentMoniker": "TROUBLESHOOTING.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\TROUBLESHOOTING.md",
+              "RelativeToolTip": "TROUBLESHOOTING.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-26T18:53:06.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "QUICK_FIX.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\QUICK_FIX.md",
+              "RelativeDocumentMoniker": "QUICK_FIX.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\QUICK_FIX.md",
+              "RelativeToolTip": "QUICK_FIX.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-26T18:53:30.148Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "TEST_DATABASE.ps1",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\TEST_DATABASE.ps1",
+              "RelativeDocumentMoniker": "TEST_DATABASE.ps1",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\TEST_DATABASE.ps1",
+              "RelativeToolTip": "TEST_DATABASE.ps1",
+              "ViewState": "AgIAAPwAAAAAAAAAAABBwP0AAAAAAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKISURBVDhPlVLdS1RBFP/dux/JrppKUVoISrRSbVGEBq4Z5ZPRk39A9FYPUQ89CUEv2WOC\u002BFRB9QcUPoQkBItUkAa\u002BpNZ\u002BGO2u3nbdVe/evevuzsydZmY/shehM/fMuefMnN/8zuFoEBIOh7m0\u002BwnnnPX39z/0\u002B/1PaiEVVFYCUEI4pYQzRpU6DlMqY9IuLCzwubk5llhP3lFJNdHlJoHkUl8NtG51XV0BIQShUEj/vrw6GY/Hb6qgEHXqOM6\u002BIFJs28b8/Ly86xUAL2vhvwzEVgXZ8984EzIycg1ng0H0BQLKr4tqoqiND18egqYJV\u002BjMu/fo7OpSvk0YvG4dLvFUhXI44j7hGtKGwW\u002BN3agW2ChB6PqGAV9bB1oCQUxveIHOHkwl3VjxdyN3vA/rh0/A1X0ShTJRjysAxphkrQAi0Rjgb8VyWUfcpoDLg/uXevDoQwTPI9t4Y5QQyxZgJBOkAbCXQc4uw\u002BQexPJlME3H7dkVdDV78HbsHJZWk1jL5pHezCG9kdr8B0BSkCzyxTLSjgcRqwKnrRWZHRuO7sLH1DZ2ShTRtAlqbsHKGJ8bAJTSBoMCZfhB3JiJb2EzmkDs7jBGX33Bs8VfOAgGZzsPapnIb\u002BVmGwD1ZEnhN/Xia7YEtruLIy1NuPJ6UXV\u002B6voZPBjshVe0Lp/NwNfanpK5brmZpinnRwEcE0n3Ojk8onkmaUGlVEKxQhBeXILf58Pj0258\u002B2TgQPuhhExRDCzLqvZArN5mDReabARdBYSaihjylzCgZREs/MRoB8HRbAzcyiGTSkRlrmJQLBZVCZpYVwcHlJUDVZ0r6dV9DafOX8Sa8RQvpieZzFXDMD4\u002BXp3X/5CJiQmRC/wBUOeA8MehIQsAAAAASUVORK5CYII=",
+              "WhenOpened": "2025-12-26T18:56:56.387Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "TEST_DATABASE.bat",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\TEST_DATABASE.bat",
+              "RelativeDocumentMoniker": "TEST_DATABASE.bat",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\TEST_DATABASE.bat",
+              "RelativeToolTip": "TEST_DATABASE.bat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000614|",
+              "WhenOpened": "2025-12-26T18:56:08.833Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Users.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\Users.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Admin\\Users.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\Users.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Admin\\Users.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:34:17.062Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "SalesReport.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\SalesReport.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Admin\\SalesReport.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\SalesReport.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Admin\\SalesReport.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:34:40.401Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Account\\Profile.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Account\\Profile.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Account\\Profile.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Account\\Profile.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:35:03.582Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "SETUP_GUIDE.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\SETUP_GUIDE.md",
+              "RelativeDocumentMoniker": "SETUP_GUIDE.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\SETUP_GUIDE.md",
+              "RelativeToolTip": "SETUP_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-26T18:36:23.643Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "DATABASE_CONNECTION_TEST.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\DATABASE_CONNECTION_TEST.md",
+              "RelativeDocumentMoniker": "DATABASE_CONNECTION_TEST.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\DATABASE_CONNECTION_TEST.md",
+              "RelativeToolTip": "DATABASE_CONNECTION_TEST.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAN4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-26T18:45:19.353Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "DbStatus.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Home\\DbStatus.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Home\\DbStatus.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Home\\DbStatus.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Home\\DbStatus.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:43:25.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "PROJECT_SUMMARY.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\PROJECT_SUMMARY.md",
+              "RelativeDocumentMoniker": "PROJECT_SUMMARY.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\PROJECT_SUMMARY.md",
+              "RelativeToolTip": "PROJECT_SUMMARY.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHUBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-26T18:37:24.115Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Payment.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Booking\\Payment.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Booking\\Payment.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Booking\\Payment.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Booking\\Payment.cshtml",
+              "ViewState": "AgIAAHEAAAAAAAAAAABBwHIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:20:52.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "README.md",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-12-26T18:24:11.022Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "CreateEvent.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\CreateEvent.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Organizer\\CreateEvent.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\CreateEvent.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Organizer\\CreateEvent.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:23:22.563Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Organizer\\Dashboard.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Organizer\\Dashboard.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Organizer\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:22:57Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Admin\\Dashboard.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Admin\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:22:31.516Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\User.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Models\\User.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\User.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Models\\User.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAEBVwD8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:06:55.499Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Organizer.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Organizer.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Models\\Organizer.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Organizer.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Models\\Organizer.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAEBVwDQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:07:18.069Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Customer.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Models\\Customer.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Customer.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Models\\Customer.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAMBdwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:07:25.569Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Ticket.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Ticket.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Models\\Ticket.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Ticket.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Models\\Ticket.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAABRwEMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:07:51.865Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Payment.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Payment.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Models\\Payment.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Payment.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Models\\Payment.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAEBVwDEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:07:59.613Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Events\\Details.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Events\\Details.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Events\\Details.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Events\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:20:06.93Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Events\\Index.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Events\\Index.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Events\\Index.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Events\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:19:43.001Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Account\\Register.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:19:21.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T18:19:02.15Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Program.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Program.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Program.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Program.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAABRwDAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:16:25.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "OrganizerController.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\OrganizerController.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Controllers\\OrganizerController.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\OrganizerController.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Controllers\\OrganizerController.cs",
+              "ViewState": "AgIAALoBAAAAAAAAAEBVwL4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:13:03.349Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "EventsController.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\EventsController.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Controllers\\EventsController.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Controllers\\EventsController.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Controllers\\EventsController.cs",
+              "ViewState": "AgIAAKYAAAAAAAAAAIBZwKsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:11:33.666Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "ReportService.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Services\\ReportService.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Services\\ReportService.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Services\\ReportService.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Services\\ReportService.cs",
+              "ViewState": "AgIAAEUBAAAAAAAAAEBVwEkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:09:53.655Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "QRCodeService.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Services\\QRCodeService.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Services\\QRCodeService.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Services\\QRCodeService.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Services\\QRCodeService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:09:18.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "PayPalPaymentGateway.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Services\\PayPalPaymentGateway.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Services\\PayPalPaymentGateway.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Services\\PayPalPaymentGateway.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Services\\PayPalPaymentGateway.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:09:05.578Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "CreditCardPaymentGateway.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Services\\CreditCardPaymentGateway.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Services\\CreditCardPaymentGateway.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Services\\CreditCardPaymentGateway.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Services\\CreditCardPaymentGateway.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:08:55.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Discount.cs",
+              "DocumentMoniker": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Discount.cs",
+              "RelativeDocumentMoniker": "StarEvents Pvt Ltd\\Models\\Discount.cs",
+              "ToolTip": "D:\\Desktop\\StarEvents Pvt Ltd\\StarEvents Pvt Ltd\\Models\\Discount.cs",
+              "RelativeToolTip": "StarEvents Pvt Ltd\\Models\\Discount.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAEBVwF4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T18:08:10.319Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+﻿@{
+    ViewData["Title"] = "Manage Events";
+    var events = ViewBag.Events as List<Dictionary<string, object>>;
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-calendar-alt text-primary"></i> Manage All Events</h2>
+        <div>
+            <a asp-controller="Events" asp-action="Index" class="btn btn-outline-primary">
+                <i class="fas fa-eye"></i> Public View
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle"></i> @ViewBag.Error
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    <!-- Event Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-alt fa-2x mb-2"></i>
+                    <h3 class="mb-0">@(events?.Count ?? 0)</h3>
+                    <small>Total Events</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body text-center">
+                    <i class="fas fa-check-circle fa-2x mb-2"></i>
+                    <h3 class="mb-0">@(events?.Count(e => Convert.ToBoolean(e["IsActive"])) ?? 0)</h3>
+                    <small>Active Events</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-check fa-2x mb-2"></i>
+                    <h3 class="mb-0">@{
+                        var upcoming = events?.Count(e => Convert.ToDateTime(e["EventDate"]) >= DateTime.Now.Date) ?? 0;
+                    }@upcoming</h3>
+                    <small>Upcoming</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-info shadow">
+                <div class="card-body text-center">
+                    <i class="fas fa-ticket-alt fa-2x mb-2"></i>
+                    <h3 class="mb-0">@{
+                        var totalSeats = events?.Sum(e => Convert.ToInt32(e["TotalSeats"]) - Convert.ToInt32(e["AvailableSeats"])) ?? 0;
+                    }@totalSeats</h3>
+                    <small>Total Tickets Sold</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Options -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="form-inline">
+                <div class="form-group mr-3">
+                    <label class="mr-2">Category:</label>
+                    <select name="category" class="form-control">
+                        <option value="">All Categories</option>
+                        <option value="Music">Music</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="Theatre">Theatre</option>
+                        <option value="Conference">Conference</option>
+                        <option value="Festival">Festival</option>
+                    </select>
+                </div>
+                <div class="form-group mr-3">
+                    <label class="mr-2">City:</label>
+                    <select name="city" class="form-control">
+                        <option value="">All Cities</option>
+                        <option value="Colombo">Colombo</option>
+                        <option value="Kandy">Kandy</option>
+                        <option value="Galle">Galle</option>
+                        <option value="Negombo">Negombo</option>
+                        <option value="Jaffna">Jaffna</option>
+                    </select>
+                </div>
+                <div class="form-group mr-3">
+                    <label class="mr-2">Status:</label>
+                    <select name="status" class="form-control">
+                        <option value="">All Status</option>
+                        <option value="active">Active Only</option>
+                        <option value="inactive">Inactive Only</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-filter"></i> Filter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Events Table -->
+    @if (events != null && events.Count > 0)
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-list"></i> All Events (@events.Count)</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Event</th>
+                                <th>Organizer</th>
+                                <th>Date & Time</th>
+                                <th>Location</th>
+                                <th>Seats</th>
+                                <th>Price</th>
+                                <th>Revenue</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var evt in events)
+                            {
+                                var eventDate = Convert.ToDateTime(evt["EventDate"]);
+                                var isPast = eventDate < DateTime.Now.Date;
+                                var isActive = Convert.ToBoolean(evt["IsActive"]);
+                                var totalSeats = Convert.ToInt32(evt["TotalSeats"]);
+                                var availableSeats = Convert.ToInt32(evt["AvailableSeats"]);
+                                var soldSeats = totalSeats - availableSeats;
+                                var occupancy = totalSeats > 0 ? (soldSeats * 100.0 / totalSeats) : 0;
+
+                                <tr class="@(isPast ? "table-secondary" : "")">
+                                    <td>
+                                        <strong class="text-primary">@evt["EventName"]</strong><br>
+                                        <small class="text-muted">
+                                            <span class="badge badge-secondary">@evt["Category"]</span>
+                                        </small>
+                                    </td>
+                                    <td>
+                                        @evt["OrganizerName"]<br>
+                                        <small class="text-muted">ID: @evt["OrganizerId"]</small>
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-calendar text-primary"></i> @eventDate.ToString("dd MMM yyyy")<br>
+                                        <i class="fas fa-clock text-info"></i> @{
+                                            var eventTime = (TimeSpan)evt["EventTime"];
+                                            var formattedTime = new DateTime().Add(eventTime).ToString("hh:mm tt");
+                                        }
+                                        <small>@formattedTime</small>
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-city text-danger"></i> @evt["City"]<br>
+                                        <small class="text-muted">@evt["Venue"]</small>
+                                    </td>
+                                    <td>
+                                        <strong>@soldSeats / @totalSeats</strong><br>
+                                        <div class="progress mt-1" style="height: 5px;">
+                                            <div class="progress-bar @(occupancy >= 80 ? "bg-success" : occupancy >= 50 ? "bg-warning" : "bg-info")"
+                                                 style="width: @occupancy%"></div>
+                                        </div>
+                                        <small class="text-muted">@occupancy.ToString("F0")% sold</small>
+                                    </td>
+                                    <td class="font-weight-bold text-success">
+                                        LKR @Convert.ToDecimal(evt["TicketPrice"]).ToString("N2")
+                                    </td>
+                                    <td class="font-weight-bold text-info">
+                                        @{
+                                            var revenue = soldSeats * Convert.ToDecimal(evt["TicketPrice"]);
+                                        }
+                                        LKR @revenue.ToString("N2")
+                                    </td>
+                                    <td>
+                                        @if (isPast)
+                                        {
+                                            <span class="badge badge-secondary">
+                                                <i class="fas fa-history"></i> Past
+                                            </span>
+                                        }
+                                        else if (availableSeats == 0)
+                                        {
+                                            <span class="badge badge-danger">
+                                                <i class="fas fa-exclamation-circle"></i> Sold Out
+                                            </span>
+                                        }
+                                        else if (isActive)
+                                        {
+                                            <span class="badge badge-success">
+                                                <i class="fas fa-check-circle"></i> Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning">
+                                                <i class="fas fa-pause-circle"></i> Inactive
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group-vertical btn-group-sm" role="group">
+                                            <a href="/Events/Details/@evt["EventId"]" class="btn btn-info btn-sm mb-1">
+                                                <i class="fas fa-eye"></i> View
+                                            </a>
+                                            @if (!isPast)
+                                            {
+                                                if (isActive)
+                                                {
+                                                    <a href="/Admin/DeactivateEvent/@evt["EventId"]" 
+                                                       class="btn btn-warning btn-sm mb-1"
+                                                       onclick="return confirm('Deactivate this event?')">
+                                                        <i class="fas fa-pause"></i> Deactivate
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a href="/Admin/ActivateEvent/@evt["EventId"]" 
+                                                       class="btn btn-success btn-sm mb-1">
+                                                        <i class="fas fa-play"></i> Activate
+                                                    </a>
+                                                }
+                                            }
+                                            <button type="button" 
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="deleteEvent(@evt["EventId"], '@evt["EventName"]')">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-calendar-times fa-4x text-muted mb-3"></i>
+                <h4>No Events Found</h4>
+                <p class="text-muted">No events match your filter criteria or no events have been created yet.</p>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function deleteEvent(id, name) {
+            if (confirm(`Are you sure you want to delete "${name}"?\n\nThis will also delete all associated tickets and bookings!`)) {
+                if (confirm('This action cannot be undone. Are you absolutely sure?')) {
+                    window.location.href = `/Admin/DeleteEvent/${id}`;
+                }
+            }
+        }
+
+        // Auto-dismiss alerts
+        window.setTimeout(function() {
+            $(".alert").fadeTo(500, 0).slideUp(500, function(){
+                $(this).remove();
+            });
+        }, 5000);
+    </script>
+}

@@ -1,0 +1,53 @@
+﻿using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using StarEvents_Pvt_Ltd.Data;
+using StarEvents_Pvt_Ltd.Models;
+
+namespace StarEvents_Pvt_Ltd.Controllers
+{
+    public class HomeController : Controller
+    {
+        private readonly ILogger<HomeController> _logger;
+        private readonly DatabaseHelper _dbHelper;
+
+        public HomeController(ILogger<HomeController> logger, DatabaseHelper dbHelper)
+        {
+            _logger = logger;
+            _dbHelper = dbHelper;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            try
+            {
+                // Get featured/upcoming events
+                string query = @"
+                    SELECT * FROM Events 
+                    WHERE IsActive = 1 AND EventDate >= CURDATE()
+                    ORDER BY EventDate ASC 
+                    LIMIT 6";
+
+                var results = await _dbHelper.ExecuteReaderAsync(query);
+                ViewBag.FeaturedEvents = results;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading featured events");
+                ViewBag.FeaturedEvents = new List<Dictionary<string, object>>();
+            }
+
+            return View();
+        }
+
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+    }
+}

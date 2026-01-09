@@ -1,0 +1,378 @@
+@{
+    ViewData["Title"] = "Database Connection Diagnostics";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-primary mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-stethoscope"></i> Database Connection Diagnostics</h3>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Let's check your database connection step by step.</p>
+                    
+                    <div id="testResults" class="mt-4">
+                        <div class="text-center">
+                            <button id="runTestBtn" class="btn btn-primary btn-lg" onclick="runConnectionTest()">
+                                <i class="fas fa-play-circle"></i> Run Connection Test
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- XAMPP Setup Instructions -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card border-info mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-server"></i> Step 1: XAMPP Setup</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        <li class="mb-3">
+                            <strong>Start XAMPP Control Panel</strong>
+                            <ul>
+                                <li>Open XAMPP from Start menu or desktop</li>
+                                <li>You should see the control panel window</li>
+                            </ul>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Start MySQL Service</strong>
+                            <ul>
+                                <li>Find the "MySQL" row</li>
+                                <li>Click the <span class="badge badge-success">Start</span> button</li>
+                                <li>Wait until it shows <span class="text-success font-weight-bold">running</span> (green background)</li>
+                            </ul>
+                            <div class="alert alert-warning mt-2">
+                                <small><i class="fas fa-exclamation-triangle"></i> If it fails to start, port 3306 might be in use. Click "Config" ? "my.ini" and change port to 3307.</small>
+                            </div>
+                        </li>
+                        <li>
+                            <strong>Verify MySQL is Running</strong>
+                            <ul>
+                                <li>MySQL row should have green background</li>
+                                <li>Port should show: <code>3306</code></li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-success mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-database"></i> Step 2: Create Database</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        <li class="mb-3">
+                            <strong>Open phpMyAdmin</strong>
+                            <ul>
+                                <li>Click "Admin" button next to MySQL in XAMPP</li>
+                                <li>Or open: <a href="http://localhost/phpmyadmin" target="_blank">http://localhost/phpmyadmin</a></li>
+                            </ul>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Run SQL Script</strong>
+                            <ul>
+                                <li>Click the <strong>"SQL"</strong> tab at the top</li>
+                                <li>Open file: <code>Database/StarEventsDB_Schema.sql</code></li>
+                                <li>Copy ALL content (Ctrl+A, Ctrl+C)</li>
+                                <li>Paste in the SQL text area</li>
+                                <li>Click <span class="badge badge-primary">Go</span></li>
+                            </ul>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Verify Database Created</strong>
+                            <ul>
+                                <li>Look for <code>starevents_db</code> in left sidebar</li>
+                                <li>Click on it to see 8 tables</li>
+                                <li>Click "Browse" on Users table - should show 9 users</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Connection String Check -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-warning mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-link"></i> Step 3: Verify Connection String</h5>
+                </div>
+                <div class="card-body">
+                    <p>Your connection string should be in <code>appsettings.json</code>:</p>
+                    
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h6>Default Configuration (No Password):</h6>
+                            <pre class="mb-0"><code>"ConnectionStrings": {
+  "DefaultConnection": "Server=localhost;Port=3306;Database=starevents_db;User=root;Password=;SslMode=none;"
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        <strong><i class="fas fa-info-circle"></i> If you set a MySQL password:</strong>
+                        <ul class="mb-0">
+                            <li>Open <code>StarEvents Pvt Ltd/appsettings.json</code></li>
+                            <li>Update: <code>Password=YOUR_PASSWORD;</code></li>
+                            <li>Save the file and restart the application</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Common Errors -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-exclamation-circle"></i> Common Errors & Solutions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="errorAccordion">
+                        <!-- Error 1 -->
+                        <div class="card">
+                            <div class="card-header" id="error1">
+                                <h6 class="mb-0">
+                                    <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapse1">
+                                        ? "Unable to connect to any of the specified MySQL hosts"
+                                    </button>
+                                </h6>
+                            </div>
+                            <div id="collapse1" class="collapse" data-parent="#errorAccordion">
+                                <div class="card-body">
+                                    <strong>Solution:</strong>
+                                    <ul>
+                                        <li>MySQL is not running in XAMPP</li>
+                                        <li>Start MySQL from XAMPP Control Panel</li>
+                                        <li>Check if port 3306 is blocked by firewall</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Error 2 -->
+                        <div class="card">
+                            <div class="card-header" id="error2">
+                                <h6 class="mb-0">
+                                    <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapse2">
+                                        ? "Unknown database 'starevents_db'"
+                                    </button>
+                                </h6>
+                            </div>
+                            <div id="collapse2" class="collapse" data-parent="#errorAccordion">
+                                <div class="card-body">
+                                    <strong>Solution:</strong>
+                                    <ul>
+                                        <li>Database hasn't been created yet</li>
+                                        <li>Run the SQL script from <code>Database/StarEventsDB_Schema.sql</code></li>
+                                        <li>Follow Step 2 above carefully</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Error 3 -->
+                        <div class="card">
+                            <div class="card-header" id="error3">
+                                <h6 class="mb-0">
+                                    <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapse3">
+                                        ? "Access denied for user 'root'@@'localhost'"
+                                    </button>
+                                </h6>
+                            </div>
+                            <div id="collapse3" class="collapse" data-parent="#errorAccordion">
+                                <div class="card-body">
+                                    <strong>Solution:</strong>
+                                    <ul>
+                                        <li>You have a password set for MySQL root user</li>
+                                        <li>Update <code>appsettings.json</code> with your password</li>
+                                        <li>Change: <code>Password=;</code> to <code>Password=your_password;</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Error 4 -->
+                        <div class="card">
+                            <div class="card-header" id="error4">
+                                <h6 class="mb-0">
+                                    <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapse4">
+                                        ? "Table 'starevents_db.Users' doesn't exist"
+                                    </button>
+                                </h6>
+                            </div>
+                            <div id="collapse4" class="collapse" data-parent="#errorAccordion">
+                                <div class="card-body">
+                                    <strong>Solution:</strong>
+                                    <ul>
+                                        <li>Database exists but tables weren't created</li>
+                                        <li>Make sure you ran the ENTIRE SQL script</li>
+                                        <li>Copy ALL content from <code>StarEventsDB_Schema.sql</code> and run it</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function runConnectionTest() {
+            var btn = document.getElementById('runTestBtn');
+            var resultsDiv = document.getElementById('testResults');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testing...';
+            
+            fetch('/Home/TestConnection')
+                .then(response => response.json())
+                .then(data => {
+                    var html = '';
+                    
+                    if (data.success) {
+                        html = `
+                            <div class="alert alert-success alert-dismissible fade show">
+                                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                                <h4 class="alert-heading"><i class="fas fa-check-circle"></i> ${data.message}</h4>
+                                <p>${data.details || ''}</p>
+                                <hr>
+                                <p class="mb-0"><strong>Connection String:</strong> <code>${data.connectionString}</code></p>
+                            </div>`;
+                        
+                        if (data.databaseStats) {
+                            html += `
+                                <div class="card border-success mt-3">
+                                    <div class="card-header bg-success text-white">
+                                        <h5 class="mb-0">Database Statistics</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row text-center">
+                                            <div class="col">
+                                                <h3 class="text-primary">${data.databaseStats.totalUsers}</h3>
+                                                <small>Users</small>
+                                            </div>
+                                            <div class="col">
+                                                <h3 class="text-success">${data.databaseStats.totalEvents}</h3>
+                                                <small>Events</small>
+                                            </div>
+                                            <div class="col">
+                                                <h3 class="text-info">${data.databaseStats.totalTickets}</h3>
+                                                <small>Tickets</small>
+                                            </div>
+                                            <div class="col">
+                                                <h3 class="text-warning">${data.databaseStats.totalPayments}</h3>
+                                                <small>Payments</small>
+                                            </div>
+                                            <div class="col">
+                                                <h3 class="text-danger">${data.databaseStats.totalDiscounts}</h3>
+                                                <small>Discounts</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>`;
+                            
+                            html += `
+                                <div class="alert alert-info mt-3">
+                                    <h5><i class="fas fa-rocket"></i> Next Steps:</h5>
+                                    <ul class="mb-0">
+                                        <li><a href="/Account/Login">Login</a> - ${data.nextSteps.login}</li>
+                                        <li><a href="/Events/Index">Browse Events</a> - ${data.nextSteps.browse}</li>
+                                        <li><a href="/Admin/Dashboard">Admin Dashboard</a> - ${data.nextSteps.dashboard}</li>
+                                    </ul>
+                                </div>`;
+                        }
+                    } else {
+                        html = `
+                            <div class="alert alert-danger alert-dismissible fade show">
+                                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                                <h4 class="alert-heading"><i class="fas fa-times-circle"></i> ${data.message}</h4>
+                                <p><strong>Error:</strong> ${data.error}</p>
+                                <p class="mb-0"><strong>Connection String:</strong> <code>${data.connectionString}</code></p>
+                            </div>`;
+                        
+                        if (data.troubleshooting) {
+                            html += `
+                                <div class="card border-warning mt-3">
+                                    <div class="card-header bg-warning">
+                                        <h5 class="mb-0"><i class="fas fa-tools"></i> Troubleshooting Steps</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <ol>
+                                            <li>${data.troubleshooting.step1}</li>
+                                            <li>${data.troubleshooting.step2}</li>
+                                            <li>${data.troubleshooting.step3}</li>
+                                            <li>${data.troubleshooting.step4}</li>
+                                            <li>${data.troubleshooting.step5}</li>
+                                        </ol>
+                                    </div>
+                                </div>`;
+                        }
+                        
+                        if (data.xamppChecklist) {
+                            html += `
+                                <div class="card border-info mt-3">
+                                    <div class="card-header bg-info text-white">
+                                        <h5 class="mb-0"><i class="fas fa-list-check"></i> XAMPP Setup Checklist</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <ol>
+                                            <li>${data.xamppChecklist.step1}</li>
+                                            <li>${data.xamppChecklist.step2}</li>
+                                            <li>${data.xamppChecklist.step3}</li>
+                                            <li>${data.xamppChecklist.step4}</li>
+                                            <li>${data.xamppChecklist.step5}</li>
+                                        </ol>
+                                    </div>
+                                </div>`;
+                        }
+                    }
+                    
+                    html += `
+                        <div class="text-center mt-4">
+                            <button class="btn btn-primary" onclick="runConnectionTest()">
+                                <i class="fas fa-redo"></i> Test Again
+                            </button>
+                            <a href="/Home/DbStatus" class="btn btn-info">
+                                <i class="fas fa-chart-line"></i> View Full Status
+                            </a>
+                        </div>`;
+                    
+                    resultsDiv.innerHTML = html;
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-play-circle"></i> Run Connection Test';
+                })
+                .catch(error => {
+                    resultsDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Test Failed</h4>
+                            <p>Unable to run connection test: ${error}</p>
+                            <p class="mb-0">Make sure the application is running and try again.</p>
+                        </div>
+                        <div class="text-center mt-3">
+                            <button class="btn btn-primary" onclick="runConnectionTest()">
+                                <i class="fas fa-redo"></i> Try Again
+                            </button>
+                        </div>`;
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-play-circle"></i> Run Connection Test';
+                });
+        }
+    </script>
+}

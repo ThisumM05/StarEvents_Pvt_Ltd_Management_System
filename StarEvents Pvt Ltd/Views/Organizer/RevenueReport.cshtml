@@ -1,0 +1,317 @@
+@{
+    ViewData["Title"] = "Revenue Report";
+    var report = ViewBag.Report as Dictionary<string, object>;
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-chart-bar text-success"></i> Revenue Report</h2>
+        <a asp-controller="Organizer" asp-action="Dashboard" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Date Filter Form -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-filter"></i> Filter by Date Range</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="RevenueReport" method="get" class="form-inline">
+                <div class="form-group mr-3">
+                    <label for="startDate" class="mr-2">Start Date:</label>
+                    <input type="date" name="startDate" id="startDate" class="form-control" 
+                           value="@(Context.Request.Query["startDate"].ToString())" />
+                </div>
+                <div class="form-group mr-3">
+                    <label for="endDate" class="mr-2">End Date:</label>
+                    <input type="date" name="endDate" id="endDate" class="form-control" 
+                           value="@(Context.Request.Query["endDate"].ToString())" />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Generate Report
+                </button>
+            </form>
+        </div>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            <i class="fas fa-exclamation-triangle"></i> @ViewBag.Error
+        </div>
+    }
+    else if (report != null)
+    {
+        <!-- Summary Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card text-white bg-success shadow">
+                    <div class="card-body text-center">
+                        <i class="fas fa-dollar-sign fa-3x mb-2"></i>
+                        <h3 class="mb-0">LKR @Convert.ToDecimal(report["TotalRevenue"]).ToString("N2")</h3>
+                        <small>Total Revenue</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-white bg-primary shadow">
+                    <div class="card-body text-center">
+                        <i class="fas fa-calendar-alt fa-3x mb-2"></i>
+                        <h3 class="mb-0">@report["TotalEvents"]</h3>
+                        <small>Total Events</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-white bg-info shadow">
+                    <div class="card-body text-center">
+                        <i class="fas fa-ticket-alt fa-3x mb-2"></i>
+                        <h3 class="mb-0">@report["TotalTicketsSold"]</h3>
+                        <small>Tickets Sold</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-white bg-warning shadow">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-3x mb-2"></i>
+                        <h3 class="mb-0">LKR @{
+                            var totalEvents = Convert.ToInt32(report["TotalEvents"]);
+                            var avgRevenue = totalEvents > 0 ? Convert.ToDecimal(report["TotalRevenue"]) / totalEvents : 0;
+                        }
+                        @avgRevenue.ToString("N2")</h3>
+                        <small>Avg Revenue per Event</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue by Event -->
+        @if (report.ContainsKey("EventRevenues") && report["EventRevenues"] != null)
+        {
+            var eventRevenues = report["EventRevenues"] as List<Dictionary<string, object>>;
+            if (eventRevenues != null && eventRevenues.Count > 0)
+            {
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-list-alt"></i> Revenue by Event</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Event Name</th>
+                                        <th>Date</th>
+                                        <th>Tickets Sold</th>
+                                        <th>Revenue</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var evt in eventRevenues)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>@evt["EventName"]</strong><br>
+                                                <small class="text-muted">@evt["Category"]</small>
+                                            </td>
+                                            <td>@Convert.ToDateTime(evt["EventDate"]).ToString("dd MMM yyyy")</td>
+                                            <td>
+                                                <span class="badge badge-info">@evt["TicketsSold"]</span>
+                                            </td>
+                                            <td class="text-success font-weight-bold">
+                                                LKR @Convert.ToDecimal(evt["Revenue"]).ToString("N2")
+                                            </td>
+                                            <td>
+                                                <span class="badge @(Convert.ToBoolean(evt["IsActive"]) ? "badge-success" : "badge-secondary")">
+                                                    @(Convert.ToBoolean(evt["IsActive"]) ? "Active" : "Inactive")
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot class="thead-light">
+                                    <tr>
+                                        <th colspan="3" class="text-right">Total:</th>
+                                        <th class="text-success">LKR @Convert.ToDecimal(report["TotalRevenue"]).ToString("N2")</th>
+                                        <th></th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Chart -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-chart-pie"></i> Revenue Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="revenueChart" height="100"></canvas>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> No revenue data available for the selected date range.
+                </div>
+            }
+        }
+
+        <!-- Monthly Breakdown -->
+        @if (report.ContainsKey("MonthlyRevenue") && report["MonthlyRevenue"] != null)
+        {
+            var monthlyRevenue = report["MonthlyRevenue"] as List<Dictionary<string, object>>;
+            if (monthlyRevenue != null && monthlyRevenue.Count > 0)
+            {
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="fas fa-calendar-check"></i> Monthly Revenue Breakdown</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Events</th>
+                                        <th>Tickets Sold</th>
+                                        <th>Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var month in monthlyRevenue)
+                                    {
+                                        <tr>
+                                            <td><strong>@month["Month"]</strong></td>
+                                            <td>@month["EventCount"]</td>
+                                            <td>@month["TicketsSold"]</td>
+                                            <td class="text-success font-weight-bold">
+                                                LKR @Convert.ToDecimal(month["Revenue"]).ToString("N2")
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+
+        <!-- Export Options -->
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="mb-3">Export Options</h5>
+                <button class="btn btn-success btn-lg mr-2" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print Report
+                </button>
+                <button class="btn btn-primary btn-lg mr-2" onclick="exportToCSV()">
+                    <i class="fas fa-file-csv"></i> Export to CSV
+                </button>
+                <button class="btn btn-info btn-lg" onclick="exportToPDF()">
+                    <i class="fas fa-file-pdf"></i> Export to PDF
+                </button>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <i class="fas fa-info-circle fa-3x mb-3"></i>
+            <h5>Select Date Range to Generate Report</h5>
+            <p>Choose a start and end date above to view your revenue report.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @if (report != null && report.ContainsKey("EventRevenues"))
+    {
+        var eventRevenues = report["EventRevenues"] as List<Dictionary<string, object>>;
+        if (eventRevenues != null && eventRevenues.Count > 0)
+        {
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                // Revenue Chart
+                var ctx = document.getElementById('revenueChart').getContext('2d');
+                var revenueChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: [@Html.Raw(string.Join(",", eventRevenues.Select(e => $"'{e["EventName"]}'")))],
+                        datasets: [{
+                            label: 'Revenue (LKR)',
+                            data: [@string.Join(",", eventRevenues.Select(e => e["Revenue"]))],
+                            backgroundColor: [
+                                'rgba(40, 167, 69, 0.6)',
+                                'rgba(0, 123, 255, 0.6)',
+                                'rgba(255, 193, 7, 0.6)',
+                                'rgba(220, 53, 69, 0.6)',
+                                'rgba(23, 162, 184, 0.6)',
+                                'rgba(108, 117, 125, 0.6)'
+                            ],
+                            borderColor: [
+                                'rgba(40, 167, 69, 1)',
+                                'rgba(0, 123, 255, 1)',
+                                'rgba(255, 193, 7, 1)',
+                                'rgba(220, 53, 69, 1)',
+                                'rgba(23, 162, 184, 1)',
+                                'rgba(108, 117, 125, 1)'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return 'LKR ' + value.toLocaleString();
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Revenue: LKR ' + context.parsed.y.toLocaleString();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+                function exportToCSV() {
+                    alert('CSV export functionality - Coming soon!');
+                }
+
+                function exportToPDF() {
+                    alert('PDF export functionality - Coming soon!');
+                }
+            </script>
+        }
+    }
+}
+
+<style>
+    @@media print {
+        .btn, .card-header, form {
+            display: none !important;
+        }
+        .card {
+            border: 1px solid #ddd !important;
+            page-break-inside: avoid;
+        }
+    }
+</style>

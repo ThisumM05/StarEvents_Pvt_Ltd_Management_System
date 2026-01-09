@@ -1,0 +1,121 @@
+﻿@* File: Payment.cshtml
+   Description: Simplified payment page. Shows amount and a one-click payment button. Sections:
+     - Payment Amount Display
+     - Simplified Payment Form (hidden test card details)
+     - Payment Info and confirmation
+     - Scripts: UI loading state
+*@
+@model StarEvents_Pvt_Ltd.ViewModels.PaymentViewModel
+
+@{
+    ViewData["Title"] = "Complete Payment";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-success text-white text-center">
+                    <h3 class="mb-0"><i class="fas fa-credit-card"></i> Complete Your Payment</h3>
+                </div>
+                <div class="card-body p-5">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i> @ViewBag.Error
+                        </div>
+                    }
+
+                    <!-- Payment Amount Display -->
+                    <div class="text-center mb-4">
+                        <h1 class="display-3 text-success font-weight-bold">
+                            LKR @Model.Amount.ToString("N2")
+                        </h1>
+                        <p class="text-muted">Amount to be paid</p>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Simplified Payment Form -->
+                    <form asp-action="Payment" method="post" id="paymentForm">
+                        <input type="hidden" asp-for="TicketId" />
+                        <input type="hidden" asp-for="Amount" />
+                        <input type="hidden" asp-for="PaymentMethod" value="CreditCard" />
+
+                        <!-- No validation needed - just hidden fields for backward compatibility -->
+                        <input type="hidden" asp-for="CardNumber" value="4111111111111111" />
+                        <input type="hidden" asp-for="CVV" value="123" />
+                        <input type="hidden" asp-for="ExpiryDate" value="12/25" />
+
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-info-circle"></i> 
+                            <strong>Quick Payment</strong><br>
+                            Click the button below to complete your payment instantly!
+                        </div>
+
+                        <!-- One-Click Payment Button -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-success btn-lg px-5 py-3" id="payButton">
+                                <i class="fas fa-check-circle"></i> Complete Payment Now
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a asp-controller="Events" asp-action="Index" class="btn btn-link text-muted">
+                                <i class="fas fa-arrow-left"></i> Cancel and go back
+                            </a>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <!-- Payment Info -->
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <i class="fas fa-lock fa-2x text-success mb-2"></i>
+                            <p class="small text-muted">Secure Payment</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-shield-alt fa-2x text-success mb-2"></i>
+                            <p class="small text-muted">Protected Transaction</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-bolt fa-2x text-success mb-2"></i>
+                            <p class="small text-muted">Instant Confirmation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle"></i> You will receive instant confirmation after payment
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Add loading state to button when the form is submitted
+            $('#paymentForm').on('submit', function() {
+                var btn = $('#payButton');
+                btn.html('<i class="fas fa-spinner fa-spin"></i> Processing...');
+                btn.prop('disabled', true);
+            });
+        });
+    </script>
+}
+
+<style>
+    .btn-success:hover {
+        transform: scale(1.05);
+        transition: all 0.2s ease-in-out;
+    }
+    
+    .display-3 {
+        font-size: 4rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+</style>

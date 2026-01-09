@@ -1,0 +1,178 @@
+@model StarEvents_Pvt_Ltd.ViewModels.EventFormViewModel
+
+@{
+    ViewData["Title"] = "Edit Event";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="fas fa-edit"></i> Edit Event</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="EditEvent" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="EventId" />
+                        
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="fas fa-exclamation-triangle"></i> @ViewBag.Error
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        }
+
+                        <div class="row">
+                            <!-- Event Name -->
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label asp-for="EventName"><i class="fas fa-heading text-primary"></i> Event Name *</label>
+                                    <input asp-for="EventName" class="form-control" placeholder="Enter event name" required />
+                                    <span asp-validation-for="EventName" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="Category"><i class="fas fa-tag text-primary"></i> Category *</label>
+                                    <select asp-for="Category" class="form-control" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Music">Music</option>
+                                        <option value="Sports">Sports</option>
+                                        <option value="Technology">Technology</option>
+                                        <option value="Arts">Arts</option>
+                                        <option value="Comedy">Comedy</option>
+                                        <option value="Theatre">Theatre</option>
+                                        <option value="Conference">Conference</option>
+                                        <option value="Festival">Festival</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <span asp-validation-for="Category" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label asp-for="Description"><i class="fas fa-align-left text-primary"></i> Description *</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe your event..." required></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <!-- Event Date -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="EventDate"><i class="fas fa-calendar text-primary"></i> Event Date *</label>
+                                    <input asp-for="EventDate" type="date" class="form-control" required />
+                                    <span asp-validation-for="EventDate" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Event Time -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="EventTime"><i class="fas fa-clock text-primary"></i> Event Time *</label>
+                                    <input asp-for="EventTime" type="time" class="form-control" required />
+                                    <span asp-validation-for="EventTime" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Ticket Price -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="TicketPrice"><i class="fas fa-money-bill-wave text-success"></i> Ticket Price (LKR) *</label>
+                                    <input asp-for="TicketPrice" type="number" step="0.01" min="0" class="form-control" placeholder="0.00" required />
+                                    <span asp-validation-for="TicketPrice" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- City -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="City"><i class="fas fa-city text-primary"></i> City *</label>
+                                    <select asp-for="City" class="form-control" required>
+                                        <option value="">Select City</option>
+                                        <option value="Colombo">Colombo</option>
+                                        <option value="Kandy">Kandy</option>
+                                        <option value="Galle">Galle</option>
+                                        <option value="Negombo">Negombo</option>
+                                        <option value="Jaffna">Jaffna</option>
+                                        <option value="Anuradhapura">Anuradhapura</option>
+                                        <option value="Trincomalee">Trincomalee</option>
+                                        <option value="Batticaloa">Batticaloa</option>
+                                        <option value="Matara">Matara</option>
+                                        <option value="Kurunegala">Kurunegala</option>
+                                    </select>
+                                    <span asp-validation-for="City" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Venue -->
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label asp-for="Venue"><i class="fas fa-map-marker-alt text-danger"></i> Venue *</label>
+                                    <input asp-for="Venue" class="form-control" placeholder="Enter venue name" required />
+                                    <span asp-validation-for="Venue" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="form-group">
+                            <label asp-for="Location"><i class="fas fa-location-arrow text-primary"></i> Full Address *</label>
+                            <input asp-for="Location" class="form-control" placeholder="Enter complete address" required />
+                            <span asp-validation-for="Location" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <!-- Total Seats -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="TotalSeats"><i class="fas fa-chair text-info"></i> Total Seats *</label>
+                                    <input asp-for="TotalSeats" type="number" min="1" class="form-control" placeholder="Number of seats" readonly />
+                                    <span asp-validation-for="TotalSeats" class="text-danger"></span>
+                                    <small class="form-text text-muted">Note: Total seats cannot be changed after creation</small>
+                                </div>
+                            </div>
+
+                            <!-- Image URL -->
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="ImageUrl"><i class="fas fa-image text-warning"></i> Image URL</label>
+                                    <input asp-for="ImageUrl" class="form-control" placeholder="Enter image URL (optional)" />
+                                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alert about available seats -->
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> <strong>Note:</strong> You can update all event details except the total number of seats. Be careful with changes as they will affect existing bookings.
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="form-group text-center mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg mr-2">
+                                <i class="fas fa-save"></i> Update Event
+                            </button>
+                            <a asp-controller="Organizer" asp-action="MyEvents" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

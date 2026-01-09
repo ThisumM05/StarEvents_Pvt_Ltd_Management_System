@@ -1,0 +1,75 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace StarEvents_Pvt_Ltd.Models
+{
+    /// <summary>
+    /// Discount model for promotional offers
+    /// </summary>
+    public class Discount
+    {
+        [Key]
+        public int DiscountId { get; set; }
+
+        [Required]
+        [StringLength(100)]
+        public string DiscountCode { get; set; } = string.Empty;
+
+        [Required]
+        [StringLength(200)]
+        public string Description { get; set; } = string.Empty;
+
+        [StringLength(20)]
+        public string DiscountType { get; set; } = "Percentage"; // Percentage or Fixed
+
+        public decimal DiscountValue { get; set; } // Percentage (e.g., 10 for 10%) or Fixed amount (e.g., 500 LKR)
+
+        public decimal? MinimumPurchase { get; set; }
+
+        public decimal? MaximumDiscount { get; set; }
+
+        public DateTime ValidFrom { get; set; }
+
+        public DateTime ValidTo { get; set; }
+
+        public int? UsageLimit { get; set; }
+
+        public int UsedCount { get; set; } = 0;
+
+        public bool IsActive { get; set; } = true;
+
+        // Method to check if discount is valid
+        public bool IsValidDiscount()
+        {
+            if (!IsActive) return false;
+            if (DateTime.Now < ValidFrom || DateTime.Now > ValidTo) return false;
+            if (UsageLimit.HasValue && UsedCount >= UsageLimit.Value) return false;
+            return true;
+        }
+
+        // Calculate discount amount
+        public decimal CalculateDiscountAmount(decimal totalAmount)
+        {
+            if (!IsValidDiscount()) return 0;
+            if (MinimumPurchase.HasValue && totalAmount < MinimumPurchase.Value) return 0;
+
+            decimal discountAmount = 0;
+
+            if (DiscountType == "Percentage")
+            {
+                discountAmount = totalAmount * (DiscountValue / 100);
+            }
+            else // Fixed
+            {
+                discountAmount = DiscountValue;
+            }
+
+            // Apply maximum discount limit if specified
+            if (MaximumDiscount.HasValue && discountAmount > MaximumDiscount.Value)
+            {
+                discountAmount = MaximumDiscount.Value;
+            }
+
+            return discountAmount;
+        }
+    }
+}

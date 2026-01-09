@@ -1,0 +1,245 @@
+﻿@{
+    ViewData["Title"] = "My Events";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-calendar-alt text-primary"></i> My Events</h2>
+                <a asp-controller="Organizer" asp-action="CreateEvent" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Create New Event
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle"></i> @ViewBag.Error
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    @if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @ViewBag.SuccessMessage
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    @if (ViewBag.Events != null && ViewBag.Events.Count > 0)
+    {
+        <div class="row">
+            @foreach (var evt in ViewBag.Events)
+            {
+                var eventDate = Convert.ToDateTime(evt["EventDate"]);
+                var isPast = eventDate < DateTime.Now.Date;
+                var availableSeats = Convert.ToInt32(evt["AvailableSeats"]);
+                var totalSeats = Convert.ToInt32(evt["TotalSeats"]);
+                var soldSeats = totalSeats - availableSeats;
+                var occupancyPercentage = totalSeats > 0 ? (soldSeats * 100.0 / totalSeats) : 0;
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm @(isPast ? "border-secondary" : "")">
+                        @if (isPast)
+                        {
+                            <div class="card-header bg-secondary text-white">
+                                <i class="fas fa-history"></i> Past Event
+                            </div>
+                        }
+                        else if (availableSeats == 0)
+                        {
+                            <div class="card-header bg-danger text-white">
+                                <i class="fas fa-exclamation-circle"></i> Sold Out
+                            </div>
+                        }
+                        else if (Convert.ToBoolean(evt["IsActive"]))
+                        {
+                            <div class="card-header bg-success text-white">
+                                <i class="fas fa-check-circle"></i> Active
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="card-header bg-warning text-dark">
+                                <i class="fas fa-pause-circle"></i> Inactive
+                            </div>
+                        }
+
+                        <div class="card-body">
+                            <h5 class="card-title">@evt["EventName"]</h5>
+                            <p class="card-text text-muted small">
+                                @{
+                                    var description = evt["Description"].ToString();
+                                    @(description.Length > 100 ? description.Substring(0, 100) + "..." : description)
+                                }
+                            </p>
+
+                            <div class="mb-2">
+                                <span class="badge badge-primary">@evt["Category"]</span>
+                            </div>
+
+                            <p class="mb-1">
+                                <i class="fas fa-calendar text-primary"></i>
+                                <strong>@eventDate.ToString("dd MMM yyyy")</strong>
+                            </p>
+                            <p class="mb-1">
+                                <i class="fas fa-clock text-info"></i>
+                                @((TimeSpan)evt["EventTime"]).ToString(@"hh\:mm")
+                            </p>
+                            <p class="mb-1">
+                                <i class="fas fa-map-marker-alt text-danger"></i>
+                                @evt["City"] - @evt["Venue"]
+                            </p>
+                            <p class="mb-2">
+                                <i class="fas fa-tag text-success"></i>
+                                <strong>LKR @Convert.ToDecimal(evt["TicketPrice"]).ToString("N2")</strong>
+                            </p>
+
+                            <hr>
+
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <small><strong>Seats Sold:</strong></small>
+                                    <small><strong>@soldSeats / @totalSeats</strong></small>
+                                </div>
+                                <div class="progress" style="height: 20px;">
+                                    <div class="progress-bar @(occupancyPercentage >= 80 ? "bg-success" : occupancyPercentage >= 50 ? "bg-warning" : "bg-info")" 
+                                         role="progressbar" 
+                                         style="width: @occupancyPercentage%;" 
+                                         aria-valuenow="@occupancyPercentage" 
+                                         aria-valuemin="0" 
+                                         aria-valuemax="100">
+                                        @occupancyPercentage.ToString("F1")%
+                                    </div>
+                                </div>
+                                <small class="text-muted">@availableSeats seats remaining</small>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="btn-group d-flex" role="group">
+                                    <a href="/Events/Details/@evt["EventId"]" class="btn btn-sm btn-outline-primary w-100">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                    <a href="/Organizer/EditEvent/@evt["EventId"]" class="btn btn-sm btn-outline-warning w-100">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                    @if (Convert.ToBoolean(evt["IsActive"]))
+                                    {
+                                        <a href="/Organizer/DeactivateEvent/@evt["EventId"]" 
+                                           class="btn btn-sm btn-outline-danger w-100"
+                                           onclick="return confirm('Are you sure you want to deactivate this event?')">
+                                            <i class="fas fa-times-circle"></i> Deactivate
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a href="/Organizer/ActivateEvent/@evt["EventId"]" 
+                                           class="btn btn-sm btn-outline-success w-100">
+                                            <i class="fas fa-check-circle"></i> Activate
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-light">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar-plus"></i> Created: @Convert.ToDateTime(evt["CreatedAt"]).ToString("dd MMM yyyy")
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-primary">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-calendar-times fa-4x text-muted mb-3"></i>
+                        <h4>No Events Found</h4>
+                        <p class="text-muted">You haven't created any events yet.</p>
+                        <a asp-controller="Organizer" asp-action="CreateEvent" class="btn btn-primary btn-lg mt-3">
+                            <i class="fas fa-plus-circle"></i> Create Your First Event
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Statistics Summary -->
+    @if (ViewBag.Events != null && ViewBag.Events.Count > 0)
+    {
+        var totalEvents = ViewBag.Events.Count;
+        var activeEvents = ViewBag.Events.Count(e => Convert.ToBoolean(e["IsActive"]) && Convert.ToDateTime(e["EventDate"]) >= DateTime.Now.Date);
+        var pastEvents = ViewBag.Events.Count(e => Convert.ToDateTime(e["EventDate"]) < DateTime.Now.Date);
+        var totalSeatsOffered = ViewBag.Events.Sum(e => Convert.ToInt32(e["TotalSeats"]));
+        var totalSeatsSold = ViewBag.Events.Sum(e => Convert.ToInt32(e["TotalSeats"]) - Convert.ToInt32(e["AvailableSeats"]));
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-chart-bar"></i> Quick Statistics</h5>
+                        <div class="row text-center">
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="card border-primary">
+                                    <div class="card-body">
+                                        <h2 class="text-primary mb-0">@totalEvents</h2>
+                                        <small class="text-muted">Total Events</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="card border-success">
+                                    <div class="card-body">
+                                        <h2 class="text-success mb-0">@activeEvents</h2>
+                                        <small class="text-muted">Active Events</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="card border-secondary">
+                                    <div class="card-body">
+                                        <h2 class="text-secondary mb-0">@pastEvents</h2>
+                                        <small class="text-muted">Past Events</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6 mb-3">
+                                <div class="card border-info">
+                                    <div class="card-body">
+                                        <h2 class="text-info mb-0">@totalSeatsSold</h2>
+                                        <small class="text-muted">Tickets Sold</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-dismiss alerts after 5 seconds
+        window.setTimeout(function() {
+            $(".alert").fadeTo(500, 0).slideUp(500, function(){
+                $(this).remove();
+            });
+        }, 5000);
+    </script>
+}

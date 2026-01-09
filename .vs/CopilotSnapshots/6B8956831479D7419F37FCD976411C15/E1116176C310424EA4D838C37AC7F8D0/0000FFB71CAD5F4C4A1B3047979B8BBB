@@ -1,0 +1,347 @@
+﻿@{
+    ViewData["Title"] = "Manage Discounts";
+    var discounts = ViewBag.Discounts as List<Dictionary<string, object>>;
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-percent text-success"></i> Manage Discounts</h2>
+        <div>
+            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#createDiscountModal">
+                <i class="fas fa-plus-circle"></i> Create New Discount (Modal)
+            </button>
+            <a asp-controller="Admin" asp-action="CreateDiscount" class="btn btn-outline-success ml-2">
+                <i class="fas fa-plus-circle"></i> Create New Discount (Page)
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle"></i> @ViewBag.Error
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    <!-- Discount Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body text-center">
+                    <i class="fas fa-tags fa-2x mb-2"></i>
+                    <h3 class="mb-0">@(discounts?.Count ?? 0)</h3>
+                    <small>Total Discounts</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body text-center">
+                    <i class="fas fa-check-circle fa-2x mb-2"></i>
+                    <h3 class="mb-0">@(discounts?.Count(d => Convert.ToBoolean(d["IsActive"])) ?? 0)</h3>
+                    <small>Active Discounts</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body text-center">
+                    <i class="fas fa-clock fa-2x mb-2"></i>
+                    <h3 class="mb-0">@{
+                        var expired = discounts?.Count(d => Convert.ToDateTime(d["ValidTo"]) < DateTime.Now) ?? 0;
+                    }@expired</h3>
+                    <small>Expired</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-info shadow">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-check fa-2x mb-2"></i>
+                    <h3 class="mb-0">@{
+                        var totalUsed = discounts?.Sum(d => Convert.ToInt32(d["UsedCount"])) ?? 0;
+                    }@totalUsed</h3>
+                    <small>Total Uses</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discounts Table -->
+    @if (discounts != null && discounts.Count > 0)
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-list"></i> All Discount Codes</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Code</th>
+                                <th>Type</th>
+                                <th>Value</th>
+                                <th>Valid Period</th>
+                                <th>Usage</th>
+                                <th>Min Purchase</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var discount in discounts)
+                            {
+                                var isActive = Convert.ToBoolean(discount["IsActive"]);
+                                var isExpired = Convert.ToDateTime(discount["ValidTo"]) < DateTime.Now;
+                                var discountType = discount["DiscountType"].ToString();
+                                var usedCount = Convert.ToInt32(discount["UsedCount"]);
+                                var usageLimit = discount["UsageLimit"] != DBNull.Value ? Convert.ToInt32(discount["UsageLimit"]) : (int?)null;
+
+                                <tr class="@(isExpired ? "table-secondary" : "")">
+                                    <td>
+                                        <strong class="text-primary">@discount["DiscountCode"]</strong><br>
+                                        <small class="text-muted">ID: @discount["DiscountId"]</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge @(discountType == "Percentage" ? "badge-info" : "badge-success")">
+                                            @discountType
+                                        </span>
+                                    </td>
+                                    <td class="font-weight-bold text-success">
+                                        @if (discountType == "Percentage")
+                                        {
+                                            @($"{discount["DiscountValue"]}%")
+                                        }
+                                        else
+                                        {
+                                            @($"LKR {Convert.ToDecimal(discount["DiscountValue"]):N2}")
+                                        }
+                                    </td>
+                                    <td>
+                                        <small>
+                                            <i class="fas fa-calendar-plus text-success"></i> @Convert.ToDateTime(discount["ValidFrom"]).ToString("dd MMM yyyy")<br>
+                                            <i class="fas fa-calendar-times text-danger"></i> @Convert.ToDateTime(discount["ValidTo"]).ToString("dd MMM yyyy")
+                                        </small>
+                                    </td>
+                                    <td>
+                                        @usedCount / @(usageLimit?.ToString() ?? "?")
+                                        @if (usageLimit.HasValue)
+                                        {
+                                            var usagePercent = (usedCount * 100.0 / usageLimit.Value);
+                                            <div class="progress mt-1" style="height: 5px;">
+                                                <div class="progress-bar @(usagePercent >= 80 ? "bg-danger" : usagePercent >= 50 ? "bg-warning" : "bg-success")"
+                                                     style="width: @usagePercent%"></div>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (discount["MinimumPurchase"] != DBNull.Value)
+                                        {
+                                            @($"LKR {Convert.ToDecimal(discount["MinimumPurchase"]):N2}")
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">None</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (isExpired)
+                                        {
+                                            <span class="badge badge-secondary">
+                                                <i class="fas fa-clock"></i> Expired
+                                            </span>
+                                        }
+                                        else if (isActive)
+                                        {
+                                            <span class="badge badge-success">
+                                                <i class="fas fa-check-circle"></i> Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning">
+                                                <i class="fas fa-pause-circle"></i> Inactive
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            @if (!isExpired)
+                                            {
+                                                if (isActive)
+                                                {
+                                                    <a href="/Admin/DeactivateDiscount/@discount["DiscountId"]" 
+                                                       class="btn btn-warning"
+                                                       onclick="return confirm('Deactivate this discount?')">
+                                                        <i class="fas fa-pause"></i>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a href="/Admin/ActivateDiscount/@discount["DiscountId"]" 
+                                                       class="btn btn-success">
+                                                        <i class="fas fa-play"></i>
+                                                    </a>
+                                                }
+                                            }
+                                            <button type="button" 
+                                                    class="btn btn-danger"
+                                                    onclick="deleteDiscount(@discount["DiscountId"], '@discount["DiscountCode"]')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-percent fa-4x text-muted mb-3"></i>
+                <h4>No Discounts Created</h4>
+                <p class="text-muted">Create discount codes to offer special deals to customers.</p>
+                <a asp-controller="Admin" asp-action="CreateDiscount" class="btn btn-success btn-lg mt-3">
+                    <i class="fas fa-plus-circle"></i> Create First Discount
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Create Discount Modal -->
+<div class="modal fade" id="createDiscountModal" tabindex="-1" role="dialog" aria-labelledby="createDiscountModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <form asp-controller="Admin" asp-action="CreateDiscount" method="post">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="createDiscountModalLabel">
+                        <i class="fas fa-plus-circle"></i> Create New Discount
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Discount Code *</label>
+                                <input type="text" name="DiscountCode" class="form-control" placeholder="e.g., SUMMER2025" required />
+                                <small class="form-text text-muted">Unique code customers will use</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Discount Type *</label>
+                                <select name="DiscountType" class="form-control" required>
+                                    <option value="Percentage">Percentage (%)</option>
+                                    <option value="Fixed">Fixed Amount (LKR)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Discount Value *</label>
+                                <input type="number" name="DiscountValue" class="form-control" step="0.01" min="0" placeholder="10" required />
+                                <small class="form-text text-muted">% or LKR amount</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Valid From *</label>
+                                <input type="date" name="ValidFrom" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Valid To *</label>
+                                <input type="date" name="ValidTo" class="form-control" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Minimum Purchase</label>
+                                <input type="number" name="MinimumPurchase" class="form-control" step="0.01" min="0" placeholder="Optional" />
+                                <small class="form-text text-muted">Minimum order value</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Maximum Discount</label>
+                                <input type="number" name="MaximumDiscount" class="form-control" step="0.01" min="0" placeholder="Optional" />
+                                <small class="form-text text-muted">Max discount cap</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Usage Limit</label>
+                                <input type="number" name="UsageLimit" class="form-control" min="1" placeholder="Unlimited" />
+                                <small class="form-text text-muted">Total uses allowed</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="isActive" name="IsActive" checked />
+                            <label class="custom-control-label" for="isActive">
+                                <strong>Activate immediately</strong>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Create Discount
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function deleteDiscount(id, code) {
+            if (confirm(`Are you sure you want to delete discount code "${code}"?`)) {
+                window.location.href = `/Admin/DeleteDiscount/${id}`;
+            }
+        }
+
+        // Auto-dismiss alerts
+        window.setTimeout(function() {
+            $(".alert").fadeTo(500, 0).slideUp(500, function(){
+                $(this).remove();
+            });
+        }, 5000);
+    </script>
+}

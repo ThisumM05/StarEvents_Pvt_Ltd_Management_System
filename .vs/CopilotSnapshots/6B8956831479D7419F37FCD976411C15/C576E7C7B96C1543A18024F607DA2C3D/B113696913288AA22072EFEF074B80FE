@@ -1,0 +1,92 @@
+﻿using StarEvents_Pvt_Ltd.Models;
+
+namespace StarEvents_Pvt_Ltd.Interfaces
+{
+    /// <summary>
+    /// Report Service Interface - demonstrates ABSTRACTION
+    /// Different report implementations can be created
+    /// Promotes LOOSE COUPLING
+    /// </summary>
+    public interface IReportService
+    {
+        // Generate sales report for a date range
+        Task<SalesReport> GenerateSalesReport(DateTime startDate, DateTime endDate);
+
+        // Generate event performance report
+        Task<EventPerformanceReport> GenerateEventReport(int eventId);
+
+        // Generate organizer revenue report
+        Task<OrganizerRevenueReport> GenerateOrganizerReport(int organizerId, DateTime startDate, DateTime endDate);
+
+        // Generate customer activity report
+        Task<CustomerActivityReport> GenerateCustomerReport(int customerId);
+
+        // Generate overall system statistics
+        Task<SystemStatistics> GenerateSystemStats();
+    }
+
+    // Report Models
+    public class SalesReport
+    {
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public decimal TotalRevenue { get; set; }
+        public int TotalTicketsSold { get; set; }
+        public int TotalEvents { get; set; }
+        public List<EventSalesData> EventSales { get; set; } = new List<EventSalesData>();
+    }
+
+    public class EventSalesData
+    {
+        public int EventId { get; set; }
+        public string EventName { get; set; } = string.Empty;
+        public int TicketsSold { get; set; }
+        public decimal Revenue { get; set; }
+    }
+
+    public class EventPerformanceReport
+    {
+        public int EventId { get; set; }
+        public string EventName { get; set; } = string.Empty;
+        public int TotalSeats { get; set; }
+        public int SoldSeats { get; set; }
+        public int AvailableSeats { get; set; }
+        public decimal OccupancyRate { get; set; }
+        public decimal TotalRevenue { get; set; }
+    }
+
+    public class OrganizerRevenueReport
+    {
+        public int OrganizerId { get; set; }
+        public string OrganizerName { get; set; } = string.Empty;
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public decimal TotalRevenue { get; set; }
+        public int TotalEvents { get; set; }
+        public int TotalTicketsSold { get; set; }
+        public List<EventSalesData> EventBreakdown { get; set; } = new List<EventSalesData>();
+    }
+
+    public class CustomerActivityReport
+    {
+        public int CustomerId { get; set; }
+        public string CustomerName { get; set; } = string.Empty;
+        public int TotalBookings { get; set; }
+        public decimal TotalSpent { get; set; }
+        public int LoyaltyPoints { get; set; }
+        public List<string> FavoriteCategories { get; set; } = new List<string>();
+    }
+
+    public class SystemStatistics
+    {
+        public int TotalUsers { get; set; }
+        public int TotalCustomers { get; set; }
+        public int TotalOrganizers { get; set; }
+        public int TotalEvents { get; set; }
+        public int ActiveEvents { get; set; }
+        public int TotalTicketsSold { get; set; }
+        public decimal TotalRevenue { get; set; }
+        public decimal RevenueThisMonth { get; set; }
+        public decimal RevenueThisYear { get; set; }
+    }
+}

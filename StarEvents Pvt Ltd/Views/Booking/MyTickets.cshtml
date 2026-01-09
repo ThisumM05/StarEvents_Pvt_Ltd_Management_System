@@ -1,0 +1,303 @@
+@* File: MyTickets.cshtml
+   Description: Displays all tickets for the logged-in user. Sections:
+     - Ticket list: cards per ticket with event and booking details
+     - QR Code section: preview, modal, download and print
+     - Empty state and CTA to browse events
+     - Scripts: print and hover effects
+*@
+@{
+    ViewData["Title"] = "My Tickets";
+    var tickets = ViewBag.Tickets as List<Dictionary<string, object>>;
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-ticket-alt text-primary"></i> My Tickets</h2>
+        @if (tickets != null && tickets.Any())
+        {
+            <span class="badge badge-info badge-lg" style="font-size: 1.1em; padding: 10px 15px;">
+                @tickets.Count Ticket@(tickets.Count != 1 ? "s" : "")
+            </span>
+        }
+    </div>
+
+    @if (tickets != null && tickets.Any())
+    {
+        foreach (var ticket in tickets)
+        {
+            var isPastEvent = Convert.ToDateTime(ticket["EventDate"]) < DateTime.Now.Date;
+            var isConfirmed = ticket["Status"].ToString() == "Confirmed";
+            
+            <div class="card mb-4 shadow-sm @(isConfirmed ? "border-success" : isPastEvent ? "border-secondary" : "")">
+                @if (isConfirmed)
+                {
+                    <div class="card-header bg-success text-white">
+                        <i class="fas fa-check-circle"></i> Confirmed Booking
+                    </div>
+                }
+                else if (isPastEvent)
+                {
+                    <div class="card-header bg-secondary text-white">
+                        <i class="fas fa-history"></i> Past Event
+                    </div>
+                }
+                else if (ticket["Status"].ToString() == "Pending")
+                {
+                    <div class="card-header bg-warning text-dark">
+                        <i class="fas fa-hourglass-half"></i> Payment Pending
+                    </div>
+                }
+                
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Event Details -->
+                        <div class="col-md-7">
+                            <h5 class="text-primary mb-3">@ticket["EventName"]</h5>
+                            
+                            <div class="row mb-2">
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <i class="fas fa-hashtag text-primary"></i>
+                                        <strong>Ticket:</strong> <span class="badge badge-info">@ticket["TicketNumber"]</span>
+                                    </p>
+                                    <p class="mb-2">
+                                        <i class="fas fa-calendar text-primary"></i>
+                                        <strong>Date:</strong> @Convert.ToDateTime(ticket["EventDate"]).ToString("dd MMMM yyyy")
+                                    </p>
+                                    <p class="mb-2">
+                                        <i class="fas fa-clock text-info"></i>
+                                        <strong>Time:</strong> @{
+                                            var eventTime = (TimeSpan)ticket["EventTime"];
+                                            var formattedTime = new DateTime().Add(eventTime).ToString("hh:mm tt");
+                                        }
+                                        @formattedTime
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <i class="fas fa-map-marker-alt text-danger"></i>
+                                        <strong>Venue:</strong> @ticket["Venue"]
+                                    </p>
+                                    <p class="mb-2">
+                                        <i class="fas fa-city text-secondary"></i>
+                                        <strong>City:</strong> @ticket["City"]
+                                    </p>
+                                    <p class="mb-2">
+                                        <i class="fas fa-users text-success"></i>
+                                        <strong>Quantity:</strong> @ticket["Quantity"] ticket(s)
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <div class="p-2 bg-light rounded">
+                                        <p class="mb-1">
+                                            <i class="fas fa-money-bill-wave text-success"></i>
+                                            <strong>Total Paid:</strong> <span class="text-success font-weight-bold">LKR @Convert.ToDecimal(ticket["FinalPrice"]).ToString("N2")</span>
+                                        </p>
+                                        @if (ticket.ContainsKey("TransactionId") && ticket["TransactionId"] != null)
+                                        {
+                                            <p class="mb-0 small text-muted">
+                                                <i class="fas fa-receipt"></i> Transaction: @ticket["TransactionId"]
+                                            </p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- QR Code Section -->
+                        <div class="col-md-5 text-center border-left">
+                            @if (ticket.ContainsKey("QRCodePath") && ticket["QRCodePath"] != null && !string.IsNullOrEmpty(ticket["QRCodePath"].ToString()))
+                            {
+                                <div class="qr-section">
+                                    <h6 class="text-primary mb-3">
+                                        <i class="fas fa-qrcode"></i> E-Ticket QR Code
+                                    </h6>
+                                    
+                                    <!-- QR Code Image -->
+                                    <div class="qr-code-preview mb-3" style="cursor: pointer;" 
+                                         data-toggle="modal" 
+                                         data-target="#qrModal@(ticket["TicketId"])"
+                                         title="Click to enlarge">
+                                        <img src="@ticket["QRCodePath"]" 
+                                             alt="QR Code" 
+                                             class="img-fluid border border-dark p-2 bg-white rounded"
+                                             style="max-width: 180px; transition: transform 0.2s;" 
+                                             onmouseover="this.style.transform='scale(1.05)'" 
+                                             onmouseout="this.style.transform='scale(1)'" />
+                                    </div>
+                                    
+                                    <p class="small text-muted mb-3">
+                                        <i class="fas fa-hand-pointer"></i> Click QR to enlarge<br>
+                                        Show this at venue entrance
+                                    </p>
+                                    
+                                    <!-- Action Buttons -->
+                                    <div class="btn-group-vertical w-100" role="group">
+                                        <button type="button" 
+                                                class="btn btn-sm btn-outline-primary mb-2" 
+                                                data-toggle="modal" 
+                                                data-target="#qrModal@(ticket["TicketId"])">
+                                            <i class="fas fa-expand"></i> View Full Size
+                                        </button>
+                                        <a href="@ticket["QRCodePath"]" 
+                                           download="Ticket_@(ticket["TicketNumber"]).png" 
+                                           class="btn btn-sm btn-outline-success mb-2">
+                                            <i class="fas fa-download"></i> Download QR
+                                        </a>
+                                        <button type="button" 
+                                                class="btn btn-sm btn-outline-info"
+                                                onclick="printTicket('@ticket["TicketId"]')">
+                                            <i class="fas fa-print"></i> Print Ticket
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- QR Code Modal -->
+                                <div class="modal fade" id="qrModal@(ticket["TicketId"])" tabindex="-1" role="dialog" aria-labelledby="qrModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-primary text-white">
+                                                <h5 class="modal-title" id="qrModalLabel">
+                                                    <i class="fas fa-qrcode"></i> E-Ticket QR Code
+                                                </h5>
+                                                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body text-center p-4">
+                                                <img src="@ticket["QRCodePath"]" 
+                                                     alt="QR Code" 
+                                                     class="img-fluid border border-dark p-3 bg-white"
+                                                     style="max-width: 400px;" />
+                                                <div class="mt-3">
+                                                    <h5 class="text-primary">@ticket["EventName"]</h5>
+                                                    <p class="mb-1"><strong>Ticket:</strong> @ticket["TicketNumber"]</p>
+                                                    <p class="mb-1"><strong>Date:</strong> @Convert.ToDateTime(ticket["EventDate"]).ToString("dd MMM yyyy")</p>
+                                                    <p class="mb-1"><strong>Quantity:</strong> @ticket["Quantity"] ticket(s)</p>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <a href="@ticket["QRCodePath"]" 
+                                                   download="Ticket_@(ticket["TicketNumber"]).png" 
+                                                   class="btn btn-success">
+                                                    <i class="fas fa-download"></i> Download
+                                                </a>
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else if (ticket["Status"].ToString() == "Confirmed")
+                            {
+                                <div class="alert alert-warning small">
+                                    <i class="fas fa-hourglass-half"></i> QR Code generating...
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-info small">
+                                    <i class="fas fa-info-circle"></i> Complete payment to get QR code
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-light">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="fas fa-calendar-plus"></i> Booked: @Convert.ToDateTime(ticket["BookingDate"]).ToString("dd MMM yyyy 'at' hh:mm tt")
+                        </small>
+                        @if (ticket["Status"].ToString() == "Confirmed")
+                        {
+                            <span class="badge badge-success">
+                                <i class="fas fa-check-circle"></i> Confirmed
+                            </span>
+                        }
+                        else if (ticket["Status"].ToString() == "Pending")
+                        {
+                            <span class="badge badge-warning">
+                                <i class="fas fa-hourglass-half"></i> Pending
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-danger">
+                                <i class="fas fa-times-circle"></i> Cancelled
+                            </span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-ticket-alt fa-4x text-muted mb-4"></i>
+                <h4>No Tickets Found</h4>
+                <p class="text-muted mb-4">You haven't booked any tickets yet. Start exploring amazing events!</p>
+                <a asp-controller="Events" asp-action="Index" class="btn btn-primary btn-lg">
+                    <i class="fas fa-calendar-alt"></i> Browse Events
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function printTicket(ticketId) {
+            // You can implement a print-friendly page or just print the QR code modal
+            var printContent = document.getElementById('qrModal' + ticketId).querySelector('.modal-body').innerHTML;
+            var originalContent = document.body.innerHTML;
+            
+            document.body.innerHTML = printContent;
+            window.print();
+            document.body.innerHTML = originalContent;
+            location.reload();
+        }
+
+        // Add hover effect to QR codes
+        $(document).ready(function() {
+            $('.qr-code-preview img').hover(
+                function() {
+                    $(this).css('box-shadow', '0 0 20px rgba(0,123,255,0.5)');
+                },
+                function() {
+                    $(this).css('box-shadow', 'none');
+                }
+            );
+        });
+    </script>
+}
+
+<style>
+    .badge-lg {
+        font-size: 1.1em;
+        padding: 10px 15px;
+    }
+    
+    .qr-section {
+        padding: 15px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 10px;
+    }
+    
+    .qr-code-preview {
+        display: inline-block;
+        padding: 10px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .qr-code-preview:hover {
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+</style>

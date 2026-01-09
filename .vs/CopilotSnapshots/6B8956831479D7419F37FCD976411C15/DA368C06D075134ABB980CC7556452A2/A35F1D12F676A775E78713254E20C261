@@ -1,0 +1,39 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace StarEvents_Pvt_Ltd.Models
+{
+    /// <summary>
+    /// Organizer class - demonstrates INHERITANCE
+    /// Inherits from base User class
+    /// </summary>
+    public class Organizer : User
+    {
+        [StringLength(100)]
+        public string? CompanyName { get; set; }
+
+        [StringLength(200)]
+        public string? Address { get; set; }
+
+        public bool IsVerified { get; set; } = false;
+
+        public decimal TotalRevenue { get; set; } = 0;
+
+        // Constructor
+        public Organizer()
+        {
+            UserType = "Organizer";
+        }
+
+        // Override base class method
+        public override string GetUserRole()
+        {
+            return $"Event Organizer - {CompanyName ?? "Independent"}";
+        }
+
+        // Method specific to Organizer
+        public void UpdateRevenue(decimal amount)
+        {
+            TotalRevenue += amount;
+        }
+    }
+}

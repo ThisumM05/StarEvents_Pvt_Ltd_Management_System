@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "My Tickets";
+    var tickets = ViewBag.Tickets as List<Dictionary<string, object>>;
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4"><i class="fas fa-ticket-alt"></i> My Tickets</h2>
+
+    @if (tickets != null && tickets.Any())
+    {
+        foreach (var ticket in tickets)
+        {
+            <div class="card mb-4 shadow">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5>@ticket["EventName"]</h5>
+                            <p class="text-muted mb-2">
+                                <span class="badge badge-primary">@ticket["Status"]</span>
+                                @if (ticket["PaymentStatus"] != null)
+                                {
+                                    <span class="badge badge-success">Payment: @ticket["PaymentStatus"]</span>
+                                }
+                            </p>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-1">
+                                        <i class="fas fa-hashtag text-primary"></i>
+                                        <strong>Ticket Number:</strong> @ticket["TicketNumber"]
+                                    </p>
+                                    <p class="mb-1">
+                                        <i class="fas fa-calendar text-primary"></i>
+                                        <strong>Event Date:</strong> @Convert.ToDateTime(ticket["EventDate"]).ToString("dd MMM yyyy")
+                                    </p>
+                                    <p class="mb-1">
+                                        <i class="fas fa-clock text-info"></i>
+                                        <strong>Time:</strong> @{
+                                            var eventTime = (TimeSpan)ticket["EventTime"];
+                                            @eventTime.ToString(@"hh\:mm")
+                                        }
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-1">
+                                        <i class="fas fa-map-marker-alt text-danger"></i>
+                                        <strong>Venue:</strong> @ticket["Venue"], @ticket["City"]
+                                    </p>
+                                    <p class="mb-1">
+                                        <i class="fas fa-users text-success"></i>
+                                        <strong>Quantity:</strong> @ticket["Quantity"] ticket(s)
+                                    </p>
+                                    <p class="mb-1">
+                                        <i class="fas fa-money-bill-wave text-warning"></i>
+                                        <strong>Total Paid:</strong> LKR @Convert.ToDecimal(ticket["FinalPrice"]).ToString("N2")
+                                    </p>
+                                </div>
+                            </div>
+                            <p class="mb-0 mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    Booked on: @Convert.ToDateTime(ticket["BookingDate"]).ToString("dd MMM yyyy HH:mm")
+                                </small>
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            @if (ticket.ContainsKey("QRCodePath") && ticket["QRCodePath"] != null && !string.IsNullOrEmpty(ticket["QRCodePath"].ToString()))
+                            {
+                                <p class="mb-2"><strong>Your E-Ticket</strong></p>
+                                <img src="@ticket["QRCodePath"]" alt="QR Code" class="img-fluid mb-2" style="max-width: 150px;" />
+                                <p class="small text-muted">Show this at entrance</p>
+                            }
+                            else if (ticket["Status"].ToString() == "Confirmed")
+                            {
+                                <p class="text-muted">QR Code will be generated shortly</p>
+                            }
+                            
+                            @if (ticket.ContainsKey("TransactionId") && ticket["TransactionId"] != null)
+                            {
+                                <p class="small mb-0">
+                                    <strong>Transaction:</strong><br>
+                                    @ticket["TransactionId"]
+                                </p>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <small class="text-muted">
+                        @if (ticket["Status"].ToString() == "Confirmed")
+                        {
+                            <span class="text-success">
+                                <i class="fas fa-check-circle"></i> Your booking is confirmed
+                            </span>
+                        }
+                        else if (ticket["Status"].ToString() == "Pending")
+                        {
+                            <span class="text-warning">
+                                <i class="fas fa-hourglass-half"></i> Payment pending
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">
+                                <i class="fas fa-times-circle"></i> Booking cancelled
+                            </span>
+                        }
+                    </small>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="card shadow">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-ticket-alt fa-4x text-muted mb-3"></i>
+                <h4>No Tickets Yet</h4>
+                <p class="text-muted">You haven't booked any tickets yet.</p>
+                <a asp-controller="Events" asp-action="Index" class="btn btn-primary btn-lg">
+                    <i class="fas fa-calendar-alt"></i> Browse Events
+                </a>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,181 @@
+﻿using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using StarEvents_Pvt_Ltd.Data;
+using StarEvents_Pvt_Ltd.Models;
+
+namespace StarEvents_Pvt_Ltd.Controllers
+{
+    public class HomeController : Controller
+    {
+        private readonly ILogger<HomeController> _logger;
+        private readonly DatabaseHelper _dbHelper;
+
+        public HomeController(ILogger<HomeController> logger, DatabaseHelper dbHelper)
+        {
+            _logger = logger;
+            _dbHelper = dbHelper;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            try
+            {
+                // Get featured/upcoming events
+                string query = @"
+                    SELECT * FROM Events 
+                    WHERE IsActive = 1 AND EventDate >= CURDATE()
+                    ORDER BY EventDate ASC 
+                    LIMIT 6";
+
+                var results = await _dbHelper.ExecuteReaderAsync(query);
+                ViewBag.FeaturedEvents = results;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading featured events");
+                ViewBag.FeaturedEvents = new List<Dictionary<string, object>>();
+            }
+
+            return View();
+        }
+
+        // Database Connection Test Endpoint
+        public async Task<IActionResult> TestConnection()
+        {
+            try
+            {
+                // Test basic connection
+                bool isConnected = await _dbHelper.TestConnectionAsync();
+                
+                if (!isConnected)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = "❌ Failed to connect to database. Please check if MySQL is running in XAMPP.",
+                        details = new
+                        {
+                            server = "localhost:3306",
+                            database = "starevents_db",
+                            user = "root",
+                            status = "Connection Failed"
+                        }
+                    });
+                }
+
+                // Test database exists and has tables
+                string testQuery = @"
+                    SELECT 
+                        (SELECT COUNT(*) FROM Users) as UserCount,
+                        (SELECT COUNT(*) FROM Events) as EventCount,
+                        (SELECT COUNT(*) FROM Tickets) as TicketCount,
+                        (SELECT COUNT(*) FROM Payments) as PaymentCount,
+                        (SELECT COUNT(*) FROM Discounts) as DiscountCount";
+
+                var results = await _dbHelper.ExecuteReaderAsync(testQuery);
+                
+                if (results.Count > 0)
+                {
+                    var stats = results[0];
+                    return Json(new
+                    {
+                        success = true,
+                        message = "✅ Database connection successful!",
+                        connectionDetails = new
+                        {
+                            server = "localhost:3306",
+                            database = "starevents_db",
+                            user = "root",
+                            status = "Connected"
+                        },
+                        databaseStats = new
+                        {
+                            totalUsers = stats["UserCount"],
+                            totalEvents = stats["EventCount"],
+                            totalTickets = stats["TicketCount"],
+                            totalPayments = stats["PaymentCount"],
+                            totalDiscounts = stats["DiscountCount"]
+                        },
+                        recommendation = "Database is working correctly! You can now start using the application."
+                    });
+                }
+
+                return Json(new
+                {
+                    success = true,
+                    message = "✅ Connected to database but no data found.",
+                    recommendation = "Please run the SQL script from Database/StarEventsDB_Schema.sql in phpMyAdmin to create tables and insert sample data."
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Database connection test failed");
+                
+                return Json(new
+                {
+                    success = false,
+                    message = "❌ Database connection error",
+                    error = ex.Message,
+                    stackTrace = ex.StackTrace,
+                    troubleshooting = new
+                    {
+                        step1 = "Make sure XAMPP is running and MySQL service is started",
+                        step2 = "Verify the database 'starevents_db' exists in phpMyAdmin",
+                        step3 = "Check the connection string in appsettings.json",
+                        step4 = "Run the SQL script from Database/StarEventsDB_Schema.sql",
+                        step5 = "If using a password for MySQL root, update it in appsettings.json"
+                    }
+                });
+            }
+        }
+
+        // Quick Database Status Check
+        public async Task<IActionResult> DbStatus()
+        {
+            try
+            {
+                bool isConnected = await _dbHelper.TestConnectionAsync();
+                
+                ViewBag.IsConnected = isConnected;
+                ViewBag.ConnectionString = "Server=localhost:3306; Database=starevents_db; User=root";
+                
+                if (isConnected)
+                {
+                    try
+                    {
+                        string query = "SELECT COUNT(*) as TableCount FROM information_schema.tables WHERE table_schema = 'starevents_db'";
+                        var result = await _dbHelper.ExecuteScalarAsync(query);
+                        ViewBag.TableCount = Convert.ToInt32(result);
+                        
+                        string userQuery = "SELECT COUNT(*) FROM Users";
+                        var userCount = await _dbHelper.ExecuteScalarAsync(userQuery);
+                        ViewBag.UserCount = Convert.ToInt32(userCount);
+                    }
+                    catch (Exception ex)
+                    {
+                        ViewBag.DatabaseError = ex.Message;
+                    }
+                }
+                
+                return View();
+            }
+            catch (Exception ex)
+            {
+                ViewBag.IsConnected = false;
+                ViewBag.Error = ex.Message;
+                return View();
+            }
+        }
+
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+    }
+}

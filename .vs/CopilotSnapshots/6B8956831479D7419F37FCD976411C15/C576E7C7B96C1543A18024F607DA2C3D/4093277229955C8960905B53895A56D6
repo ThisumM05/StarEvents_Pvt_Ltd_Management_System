@@ -1,0 +1,25 @@
+﻿namespace StarEvents_Pvt_Ltd.Interfaces
+{
+    /// <summary>
+    /// Payment Gateway Interface - demonstrates ABSTRACTION
+    /// Different payment providers can implement this interface
+    /// Promotes LOOSE COUPLING - controllers don't depend on specific payment implementations
+    /// </summary>
+    public interface IPaymentGateway
+    {
+        // Process a payment transaction
+        Task<bool> ProcessPayment(decimal amount, string cardNumber, string cvv, string expiryDate);
+
+        // Validate payment details
+        bool ValidatePaymentDetails(string cardNumber, string cvv, string expiryDate);
+
+        // Refund a transaction
+        Task<bool> RefundPayment(string transactionId, decimal amount);
+
+        // Get transaction status
+        Task<string> GetTransactionStatus(string transactionId);
+
+        // Get payment gateway name
+        string GetGatewayName();
+    }
+}

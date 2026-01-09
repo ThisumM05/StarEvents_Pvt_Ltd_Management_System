@@ -1,0 +1,83 @@
+﻿@model StarEvents_Pvt_Ltd.ViewModels.PaymentViewModel
+@{
+    ViewData["Title"] = "Payment";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4"><i class="fas fa-credit-card"></i> Payment</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Complete Payment</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-4">
+                        <h5 class="mb-0">Amount to Pay: LKR @Model.Amount.ToString("N2")</h5>
+                    </div>
+
+                    <form asp-action="Payment" method="post">
+                        <input type="hidden" asp-for="TicketId" />
+                        <input type="hidden" asp-for="Amount" />
+                        
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group">
+                            <label asp-for="PaymentMethod">Payment Method</label>
+                            <select asp-for="PaymentMethod" class="form-control">
+                                <option value="CreditCard">Credit Card</option>
+                                <option value="DebitCard">Debit Card</option>
+                                <option value="PayPal">PayPal</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="CardHolderName">Card Holder Name</label>
+                            <input asp-for="CardHolderName" class="form-control" placeholder="Enter name on card" />
+                            <span asp-validation-for="CardHolderName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="CardNumber">Card Number</label>
+                            <input asp-for="CardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" />
+                            <span asp-validation-for="CardNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="ExpiryDate">Expiry Date</label>
+                                    <input asp-for="ExpiryDate" class="form-control" placeholder="MM/YY" maxlength="5" />
+                                    <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="CVV">CVV</label>
+                                    <input asp-for="CVV" class="form-control" placeholder="123" maxlength="4" />
+                                    <span asp-validation-for="CVV" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <small>
+                                <i class="fas fa-lock"></i> Your payment information is secure and encrypted.
+                                This is a demo system.
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg btn-block">
+                            <i class="fas fa-check"></i> Pay LKR @Model.Amount.ToString("N2")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

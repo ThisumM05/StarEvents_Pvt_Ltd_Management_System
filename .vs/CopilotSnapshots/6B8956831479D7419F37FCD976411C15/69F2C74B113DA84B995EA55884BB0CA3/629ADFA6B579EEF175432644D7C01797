@@ -1,0 +1,402 @@
+﻿// File: BookingController.cs
+// Description: Controller responsible for ticket booking, payment processing and ticket confirmation.
+
+using Microsoft.AspNetCore.Mvc;
+using StarEvents_Pvt_Ltd.Data;
+using StarEvents_Pvt_Ltd.Interfaces;
+using StarEvents_Pvt_Ltd.Models;
+using StarEvents_Pvt_Ltd.ViewModels;
+
+namespace StarEvents_Pvt_Ltd.Controllers
+{
+    /// <summary>
+    /// Booking Controller - handles ticket booking and payment
+    /// Demonstrates LOOSE COUPLING with dependency injection of payment gateway
+    /// </summary>
+    public class BookingController : Controller
+    {
+        private readonly DatabaseHelper _dbHelper;
+        private readonly IPaymentGateway _paymentGateway;
+        private readonly IQRCodeService _qrCodeService;
+
+        // Constructor injection - LOOSE COUPLING
+        public BookingController(DatabaseHelper dbHelper, IPaymentGateway paymentGateway, IQRCodeService qrCodeService)
+        {
+            _dbHelper = dbHelper;
+            _paymentGateway = paymentGateway;
+            _qrCodeService = qrCodeService;
+        }
+
+        // GET: Booking/Book/5
+        public async Task<IActionResult> Book(int id)
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                TempData["Error"] = "Please login to book tickets";
+                return RedirectToAction("Login", "Account");
+            }
+
+            try
+            {
+                string query = "SELECT * FROM Events WHERE EventId = @EventId AND IsActive = 1";
+                var parameters = new Dictionary<string, object> { { "@EventId", id } };
+                var results = await _dbHelper.ExecuteReaderAsync(query, parameters);
+
+                if (results.Count == 0)
+                {
+                    return NotFound();
+                }
+
+                var row = results[0];
+                var viewModel = new BookingViewModel
+                {
+                    Event = new Event
+                    {
+                        EventId = Convert.ToInt32(row["EventId"]),
+                        EventName = row["EventName"].ToString() ?? "",
+                        Description = row["Description"].ToString() ?? "",
+                        Category = row["Category"].ToString() ?? "",
+                        EventDate = Convert.ToDateTime(row["EventDate"]),
+                        EventTime = (TimeSpan)row["EventTime"],
+                        Location = row["Location"].ToString() ?? "",
+                        City = row["City"].ToString() ?? "",
+                        Venue = row["Venue"].ToString() ?? "",
+                        TotalSeats = Convert.ToInt32(row["TotalSeats"]),
+                        AvailableSeats = Convert.ToInt32(row["AvailableSeats"]),
+                        TicketPrice = Convert.ToDecimal(row["TicketPrice"]),
+                        ImageUrl = row["ImageUrl"]?.ToString(),
+                        OrganizerId = Convert.ToInt32(row["OrganizerId"]),
+                        IsActive = Convert.ToBoolean(row["IsActive"])
+                    },
+                    Quantity = 1,
+                    UnitPrice = Convert.ToDecimal(row["TicketPrice"])
+                };
+
+                viewModel.TotalPrice = viewModel.UnitPrice * viewModel.Quantity;
+                viewModel.FinalPrice = viewModel.TotalPrice;
+
+                return View(viewModel);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return View();
+            }
+        }
+
+        // POST: Booking/Book
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Book(BookingViewModel model)
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            try
+            {
+                // Get event details
+                string eventQuery = "SELECT * FROM Events WHERE EventId = @EventId";
+                var eventParams = new Dictionary<string, object> { { "@EventId", model.Event.EventId } };
+                var eventResults = await _dbHelper.ExecuteReaderAsync(eventQuery, eventParams);
+
+                if (eventResults.Count == 0)
+                {
+                    ModelState.AddModelError("", "Event not found");
+                    return View(model);
+                }
+
+                var eventRow = eventResults[0];
+                int availableSeats = Convert.ToInt32(eventRow["AvailableSeats"]);
+                decimal ticketPrice = Convert.ToDecimal(eventRow["TicketPrice"]);
+
+                // Check seat availability
+                if (availableSeats < model.Quantity)
+                {
+                    ModelState.AddModelError("", "Not enough seats available");
+                    return View(model);
+                }
+
+                // Calculate prices
+                decimal totalPrice = ticketPrice * model.Quantity;
+                decimal discountAmount = 0;
+                int? discountId = null;
+
+                // Apply discount if provided
+                if (!string.IsNullOrWhiteSpace(model.DiscountCode))
+                {
+                    string discountQuery = "SELECT * FROM Discounts WHERE DiscountCode = @Code AND IsActive = 1";
+                    var discountParams = new Dictionary<string, object> { { "@Code", model.DiscountCode } };
+                    var discountResults = await _dbHelper.ExecuteReaderAsync(discountQuery, discountParams);
+
+                    if (discountResults.Count > 0)
+                    {
+                        var discountRow = discountResults[0];
+                        var discount = new Discount
+                        {
+                            DiscountId = Convert.ToInt32(discountRow["DiscountId"]),
+                            DiscountCode = discountRow["DiscountCode"].ToString() ?? "",
+                            DiscountType = discountRow["DiscountType"].ToString() ?? "",
+                            DiscountValue = Convert.ToDecimal(discountRow["DiscountValue"]),
+                            ValidFrom = Convert.ToDateTime(discountRow["ValidFrom"]),
+                            ValidTo = Convert.ToDateTime(discountRow["ValidTo"]),
+                            MinimumPurchase = discountRow["MinimumPurchase"] != DBNull.Value 
+                                ? Convert.ToDecimal(discountRow["MinimumPurchase"]) : null,
+                            MaximumDiscount = discountRow["MaximumDiscount"] != DBNull.Value 
+                                ? Convert.ToDecimal(discountRow["MaximumDiscount"]) : null,
+                            UsageLimit = discountRow["UsageLimit"] != DBNull.Value 
+                                ? Convert.ToInt32(discountRow["UsageLimit"]) : null,
+                            UsedCount = Convert.ToInt32(discountRow["UsedCount"]),
+                            IsActive = Convert.ToBoolean(discountRow["IsActive"])
+                        };
+
+                        discountAmount = discount.CalculateDiscountAmount(totalPrice);
+                        discountId = discount.DiscountId;
+                    }
+                }
+
+                decimal finalPrice = totalPrice - discountAmount;
+
+                // Generate ticket number
+                string ticketNumber = Ticket.GenerateTicketNumber();
+
+                // Insert ticket
+                string insertTicketQuery = @"
+                    INSERT INTO Tickets (EventId, CustomerId, TicketNumber, Quantity, UnitPrice, TotalPrice, 
+                                        DiscountId, DiscountAmount, FinalPrice, BookingDate, Status)
+                    VALUES (@EventId, @CustomerId, @TicketNumber, @Quantity, @UnitPrice, @TotalPrice,
+                            @DiscountId, @DiscountAmount, @FinalPrice, @BookingDate, 'Pending');
+                    SELECT LAST_INSERT_ID();";
+
+                var ticketParams = new Dictionary<string, object>
+                {
+                    { "@EventId", model.Event.EventId },
+                    { "@CustomerId", userId.Value },
+                    { "@TicketNumber", ticketNumber },
+                    { "@Quantity", model.Quantity },
+                    { "@UnitPrice", ticketPrice },
+                    { "@TotalPrice", totalPrice },
+                    { "@DiscountId", discountId ?? (object)DBNull.Value },
+                    { "@DiscountAmount", discountAmount },
+                    { "@FinalPrice", finalPrice },
+                    { "@BookingDate", DateTime.Now }
+                };
+
+                var ticketId = await _dbHelper.ExecuteScalarAsync(insertTicketQuery, ticketParams);
+
+                // Redirect to payment
+                return RedirectToAction("Payment", new { id = Convert.ToInt32(ticketId) });
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", "An error occurred: " + ex.Message);
+                return View(model);
+            }
+        }
+
+        // GET: Booking/Payment/5
+        public async Task<IActionResult> Payment(int id)
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            try
+            {
+                string query = "SELECT * FROM Tickets WHERE TicketId = @TicketId AND CustomerId = @CustomerId";
+                var parameters = new Dictionary<string, object>
+                {
+                    { "@TicketId", id },
+                    { "@CustomerId", userId.Value }
+                };
+
+                var results = await _dbHelper.ExecuteReaderAsync(query, parameters);
+
+                if (results.Count == 0)
+                {
+                    return NotFound();
+                }
+
+                var row = results[0];
+                var viewModel = new PaymentViewModel
+                {
+                    TicketId = id,
+                    Amount = Convert.ToDecimal(row["FinalPrice"]),
+                    PaymentMethod = "CreditCard"
+                };
+
+                return View(viewModel);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return View();
+            }
+        }
+
+        // POST: Booking/Payment
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Payment(PaymentViewModel model)
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            try
+            {
+                // SIMPLIFIED PAYMENT - Always successful, no validation
+                bool paymentSuccess = true; // Always successful
+
+                string transactionId = Models.Payment.GenerateTransactionId();
+                string status = "Completed"; // Always completed
+
+                // Insert payment record
+                string insertPaymentQuery = @"
+                    INSERT INTO Payments (TicketId, CustomerId, TransactionId, Amount, PaymentMethod, Status, PaymentDate)
+                    VALUES (@TicketId, @CustomerId, @TransactionId, @Amount, @PaymentMethod, @Status, @PaymentDate)";
+
+                var paymentParams = new Dictionary<string, object>
+                {
+                    { "@TicketId", model.TicketId },
+                    { "@CustomerId", userId.Value },
+                    { "@TransactionId", transactionId },
+                    { "@Amount", model.Amount },
+                    { "@PaymentMethod", "CreditCard" },
+                    { "@Status", status },
+                    { "@PaymentDate", DateTime.Now }
+                };
+
+                await _dbHelper.ExecuteNonQueryAsync(insertPaymentQuery, paymentParams);
+
+                // Update ticket status
+                string updateTicketQuery = "UPDATE Tickets SET Status = 'Confirmed' WHERE TicketId = @TicketId";
+                await _dbHelper.ExecuteNonQueryAsync(updateTicketQuery, 
+                    new Dictionary<string, object> { { "@TicketId", model.TicketId } });
+
+                // Update available seats
+                string getTicketQuery = "SELECT EventId, Quantity FROM Tickets WHERE TicketId = @TicketId";
+                var ticketResults = await _dbHelper.ExecuteReaderAsync(getTicketQuery, 
+                    new Dictionary<string, object> { { "@TicketId", model.TicketId } });
+
+                if (ticketResults.Count > 0)
+                {
+                    int eventId = Convert.ToInt32(ticketResults[0]["EventId"]);
+                    int quantity = Convert.ToInt32(ticketResults[0]["Quantity"]);
+
+                    string updateSeatsQuery = @"
+                        UPDATE Events 
+                        SET AvailableSeats = AvailableSeats - @Quantity 
+                        WHERE EventId = @EventId";
+
+                    await _dbHelper.ExecuteNonQueryAsync(updateSeatsQuery, new Dictionary<string, object>
+                    {
+                        { "@Quantity", quantity },
+                        { "@EventId", eventId }
+                    });
+
+                    // Generate QR code
+                    string qrData = $"TICKET:{model.TicketId}|EVENT:{eventId}|CUSTOMER:{userId.Value}";
+                    string qrFileName = $"ticket_{model.TicketId}.png";
+                    string qrPath = _qrCodeService.SaveQRCodeToFile(qrData, qrFileName);
+
+                    // Update ticket with QR code path
+                    string updateQRQuery = "UPDATE Tickets SET QRCodePath = @QRPath WHERE TicketId = @TicketId";
+                    await _dbHelper.ExecuteNonQueryAsync(updateQRQuery, new Dictionary<string, object>
+                    {
+                        { "@QRPath", qrPath },
+                        { "@TicketId", model.TicketId }
+                    });
+                }
+
+                TempData["SuccessMessage"] = "Payment successful! Your ticket has been booked.";
+                return RedirectToAction("Confirmation", new { id = model.TicketId });
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", "An error occurred: " + ex.Message);
+                return View(model);
+            }
+        }
+
+        // GET: Booking/Confirmation/5
+        public async Task<IActionResult> Confirmation(int id)
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            try
+            {
+                string query = @"
+                    SELECT t.*, e.EventName, e.EventDate, e.EventTime, e.Venue, e.City
+                    FROM Tickets t
+                    INNER JOIN Events e ON t.EventId = e.EventId
+                    WHERE t.TicketId = @TicketId AND t.CustomerId = @CustomerId";
+
+                var parameters = new Dictionary<string, object>
+                {
+                    { "@TicketId", id },
+                    { "@CustomerId", userId.Value }
+                };
+
+                var results = await _dbHelper.ExecuteReaderAsync(query, parameters);
+
+                if (results.Count == 0)
+                {
+                    return NotFound();
+                }
+
+                ViewBag.Ticket = results[0];
+                return View();
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return View();
+            }
+        }
+
+        // GET: Booking/MyTickets
+        public async Task<IActionResult> MyTickets()
+        {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            try
+            {
+                string query = @"
+                    SELECT t.*, e.EventName, e.EventDate, e.EventTime, e.Venue, e.City,
+                           p.TransactionId, p.PaymentMethod, p.Status as PaymentStatus
+                    FROM Tickets t
+                    INNER JOIN Events e ON t.EventId = e.EventId
+                    LEFT JOIN Payments p ON t.TicketId = p.TicketId
+                    WHERE t.CustomerId = @CustomerId
+                    ORDER BY t.BookingDate DESC";
+
+                var parameters = new Dictionary<string, object> { { "@CustomerId", userId.Value } };
+                var results = await _dbHelper.ExecuteReaderAsync(query, parameters);
+
+                ViewBag.Tickets = results;
+                return View();
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = ex.Message;
+                return View();
+            }
+        }
+    }
+}

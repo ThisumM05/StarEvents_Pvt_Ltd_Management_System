@@ -1,0 +1,122 @@
+﻿@* File: Details.cshtml
+   Description: Event detail page showing full event information and CTA to book tickets.
+   Sections:
+     - Breadcrumb navigation
+     - Main event card with details (description, date/time, location)
+     - Sidebar with ticket price and booking CTA
+*@
+@model StarEvents_Pvt_Ltd.ViewModels.EventDetailsViewModel
+@{
+    ViewData["Title"] = Model.Event.EventName;
+}
+
+<div class="container mt-4 mb-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Events" asp-action="Index">Events</a></li>
+            <li class="breadcrumb-item active">@Model.Event.EventName</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Main Event Details Card -->
+            <div class="card shadow">
+                <div class="card-body">
+                    <span class="badge badge-primary mb-2">@Model.Event.Category</span>
+                    @if (Model.Event.IsSoldOut)
+                    {
+                        <span class="badge badge-danger mb-2">SOLD OUT</span>
+                    }
+                    else if (Model.Event.AvailableSeats < 50)
+                    {
+                        <span class="badge badge-warning mb-2">HURRY! Few Seats Left</span>
+                    }
+                    
+                    <h2 class="mb-3">@Model.Event.EventName</h2>
+                    
+                    <div class="mb-4">
+                        <h5>Event Details</h5>
+                        <hr>
+                        <p class="text-muted">@Model.Event.Description</p>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-calendar text-primary"></i> Date & Time</h6>
+                            <p>
+                                @Model.Event.EventDate.ToString("dddd, dd MMMM yyyy")<br>
+                                @Model.Event.EventTime.ToString(@"hh\:mm") hrs
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-map-marker-alt text-danger"></i> Location</h6>
+                            <p>
+                                @Model.Event.Venue<br>
+                                @Model.Event.Location, @Model.Event.City
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-user text-info"></i> Organized By</h6>
+                            <p>@Model.OrganizerName</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-chair text-success"></i> Seat Availability</h6>
+                            <p>@Model.Event.AvailableSeats of @Model.Event.TotalSeats seats available</p>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-success" role="progressbar" 
+                                     style="width: @((Model.Event.TotalSeats - Model.Event.AvailableSeats) * 100.0 / Model.Event.TotalSeats)%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar: price and booking call-to-action -->
+        <div class="col-md-4">
+            <div class="card shadow sticky-top" style="top: 20px;">
+                <div class="card-body">
+                    <h4 class="text-center mb-4">
+                        Ticket Price<br>
+                        <span class="text-primary">LKR @Model.Event.TicketPrice.ToString("N2")</span>
+                    </h4>
+                    
+                    @if (Model.Event.IsSoldOut)
+                    {
+                        <button class="btn btn-danger btn-block btn-lg" disabled>
+                            <i class="fas fa-ban"></i> Sold Out
+                        </button>
+                    }
+                    else if (Context.Session.GetInt32("UserId") != null)
+                    {
+                        <a asp-controller="Booking" asp-action="Book" asp-route-id="@Model.Event.EventId" 
+                           class="btn btn-success btn-block btn-lg">
+                            <i class="fas fa-ticket-alt"></i> Book Now
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-block btn-lg">
+                            <i class="fas fa-sign-in-alt"></i> Login to Book
+                        </a>
+                    }
+                    
+                    <hr>
+                    
+                    <div class="text-center">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt"></i> Secure booking<br>
+                            <i class="fas fa-qrcode"></i> Instant e-ticket<br>
+                            <i class="fas fa-undo"></i> Easy cancellation
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

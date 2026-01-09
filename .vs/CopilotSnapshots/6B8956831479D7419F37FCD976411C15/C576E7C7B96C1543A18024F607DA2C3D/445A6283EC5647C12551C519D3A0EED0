@@ -1,0 +1,18 @@
+﻿namespace StarEvents_Pvt_Ltd.Interfaces
+{
+    /// <summary>
+    /// QR Code Service Interface - demonstrates ABSTRACTION
+    /// Can be implemented with different QR code libraries
+    /// </summary>
+    public interface IQRCodeService
+    {
+        // Generate QR code image for ticket
+        byte[] GenerateQRCode(string data);
+
+        // Save QR code to file system
+        string SaveQRCodeToFile(string data, string fileName);
+
+        // Validate QR code data
+        bool ValidateQRCode(string qrData, string expectedData);
+    }
+}
